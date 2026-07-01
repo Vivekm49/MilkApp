@@ -1,0 +1,3097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d1b2a">
+<title>🥛 Milk Delivery</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'Outfit',sans-serif;background:#f0f4ff;-webkit-font-smoothing:antialiased;}
+:root{
+  --ink:#1c1108;--muted:#8a9bb0;--border:#e0e8f4;
+  --bg:#f0f4ff;--cream:#f8fbff;--card:#fff;
+  --blue:#1a6ef5;--blue-s:#e8f0ff;--blue-d:#0d4ec7;
+  --amber:#f59e0b;--amber-s:#fef3c7;
+  --green:#16a34a;--green-s:#dcfce7;
+  --red:#dc2626;--red-s:#fee2e2;
+  --purple:#7c3aed;--purple-s:#ede9fe;
+  --teal:#0891b2;--teal-s:#e0f7fa;
+  --shadow:0 2px 12px rgba(26,110,245,.08);
+  --shadow-md:0 4px 20px rgba(26,110,245,.13);
+  --shadow-lg:0 8px 40px rgba(26,110,245,.18);
+  --r:16px;--rs:10px;
+  --fs:.84rem;
+}
+.app{max-width:430px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);overflow:hidden;}
+
+/* ── HEADER ── */
+.hdr{background:linear-gradient(160deg,#0d1b2a 0%,#1a3a5c 55%,#1a6ef5 100%);padding:0 14px;flex-shrink:0;box-shadow:0 4px 20px rgba(13,27,42,.4);z-index:100;position:relative;}
+.hdr-top{display:flex;align-items:center;gap:10px;padding:12px 0 8px;}
+.logo-wrap{display:flex;align-items:center;gap:9px;flex:1;}
+.logo-box{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:1.3rem;border:1px solid rgba(255,255,255,.2);}
+.logo-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:#fff;line-height:1.1;}
+.logo-sub{font-size:.58rem;color:rgba(255,255,255,.55);letter-spacing:.15em;text-transform:uppercase;}
+.month-pill{display:flex;align-items:center;gap:3px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:5px 9px;}
+.month-pill span{font-weight:700;font-size:.76rem;color:#fff;white-space:nowrap;}
+.marr{background:none;border:none;color:rgba(255,255,255,.8);cursor:pointer;font-size:.8rem;padding:0 2px;line-height:1;}
+.search-wrap{padding:0 0 10px;position:relative;}
+.search-box{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:11px;padding:7px 12px;}
+.search-box input{flex:1;background:none;border:none;outline:none;color:#fff;font-family:'Outfit',sans-serif;font-size:.85rem;font-weight:500;}
+.search-box input::placeholder{color:rgba(255,255,255,.4);}
+.s-ic{font-size:.9rem;opacity:.7;}
+.s-clr{background:none;border:none;color:rgba(255,255,255,.6);cursor:pointer;font-size:1rem;padding:0;}
+.s-drop{position:absolute;top:calc(100% - 4px);left:0;right:0;background:var(--card);border-radius:0 0 14px 14px;box-shadow:var(--shadow-lg);z-index:300;max-height:260px;overflow-y:auto;}
+.s-item{display:flex;align-items:center;gap:9px;padding:10px 14px;border-bottom:1px solid var(--border);cursor:pointer;}
+.s-item:last-child{border-bottom:none;}
+.s-item:active{background:var(--cream);}
+.s-av{width:32px;height:32px;border-radius:9px;background:var(--blue-s);color:var(--blue);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.88rem;flex-shrink:0;}
+.s-name{font-weight:600;font-size:.85rem;color:var(--ink);}
+.s-meta{font-size:.64rem;color:var(--muted);}
+.s-tag{font-size:.58rem;background:var(--amber-s);color:var(--amber);padding:2px 6px;border-radius:5px;font-weight:700;margin-left:4px;}
+
+/* ── SCROLL & NAV ── */
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 11px 84px;}
+.bnav{flex-shrink:0;background:var(--card);border-top:1.5px solid var(--border);display:flex;box-shadow:0 -4px 20px rgba(26,110,245,.1);padding-bottom:env(safe-area-inset-bottom,0);}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 2px 9px;background:none;border:none;cursor:pointer;gap:2px;position:relative;}
+.nb-ic{font-size:1.15rem;transition:transform .18s;}
+.nb-lb{font-size:.5rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);}
+.nb.on .nb-lb{color:var(--blue);}
+.nb.on .nb-ic{transform:scale(1.12);}
+.nb::before{content:'';position:absolute;top:0;left:22%;right:22%;height:2px;border-radius:0 0 3px 3px;background:var(--blue);opacity:0;transition:opacity .18s;}
+.nb.on::before{opacity:1;}
+
+/* ── CARDS ── */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:11px;overflow:hidden;}
+.ch{padding:13px 15px 9px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:7px;}
+.ch h2{font-family:'Syne',sans-serif;font-size:.9rem;color:var(--ink);font-weight:700;flex:1;}
+.bdg{min-width:19px;height:19px;border-radius:9px;background:var(--blue);color:#fff;font-size:.6rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;}
+.cb{padding:13px 15px;}
+
+/* ── FORMS ── */
+.fg{margin-bottom:10px;}
+.fg label{display:block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:4px;}
+.fg input,.fg select,.fg textarea{width:100%;padding:9px 12px;border-radius:var(--rs);border:1.5px solid var(--border);background:var(--cream);font-family:'Outfit',sans-serif;font-size:.86rem;color:var(--ink);outline:none;transition:border .2s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--blue);}
+.fg textarea{resize:none;}
+.r2{display:flex;gap:9px;}.r2 .fg{flex:1;}
+
+/* ── BUTTONS ── */
+.btn{font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:700;padding:9px 16px;border-radius:var(--rs);border:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .16s;letter-spacing:.02em;}
+.btn:active{transform:scale(.97);}
+.bb{background:var(--blue);color:#fff;}
+.bg{background:var(--green);color:#fff;}
+.ba{background:var(--amber);color:#fff;}
+.br{background:var(--red-s);color:var(--red);}
+.bpu{background:var(--purple-s);color:var(--purple);}
+.btl{background:var(--teal-s);color:var(--teal);}
+.bgh{background:transparent;border:1.5px solid var(--border);color:var(--muted);}
+.bw{width:100%;justify-content:center;}
+.bsm{padding:5px 10px;font-size:.72rem;border-radius:8px;}
+.bico{width:32px;height:32px;padding:0;justify-content:center;border-radius:8px;}
+
+/* ── GROUP CHIP ROW ── */
+.group-bar{display:flex;gap:6px;overflow-x:auto;padding:8px 11px;-ms-overflow-style:none;scrollbar-width:none;flex-shrink:0;}
+.group-bar::-webkit-scrollbar{display:none;}
+.gsel{flex:1;padding:7px 10px;border-radius:20px;border:1.5px solid var(--border);background:#fff;font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:700;color:var(--ink);outline:none;}
+.gchip{padding:5px 13px;border-radius:20px;border:1.5px solid var(--border);background:#fff;font-size:.72rem;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .15s;}
+.gchip.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.gchip.add-g{border-style:dashed;color:var(--blue);border-color:var(--blue);}
+
+/* ── CUSTOMER ROW ── */
+.crow{display:flex;align-items:center;gap:10px;padding:10px 15px;border-bottom:1px solid var(--border);}
+.crow:last-child{border-bottom:none;}
+.cav{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#1a6ef5,#5ba0ff);color:#fff;font-weight:800;font-size:.95rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cinf{flex:1;min-width:0;}
+.cname{font-weight:700;font-size:.88rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cmeta{font-size:.65rem;color:var(--muted);margin-top:1px;}
+.ctag{display:inline-block;font-size:.56rem;background:var(--amber-s);color:var(--amber);padding:2px 6px;border-radius:5px;font-weight:700;margin-left:4px;}
+.cact{display:flex;gap:5px;}
+.cm-row{display:flex;align-items:center;gap:8px;padding:7px 15px;border-top:1px solid var(--border);background:#fffdf8;}
+.cm-dot{width:7px;height:7px;border-radius:50%;background:var(--amber);flex-shrink:0;}
+.cm-name{font-size:.76rem;font-weight:600;color:var(--ink);flex:1;}
+.cm-rate{font-size:.74rem;color:var(--green);font-weight:700;}
+.cm-qty{font-size:.68rem;color:var(--muted);}
+
+/* ── PAYMENT BADGES ── */
+.pay-badge{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:8px;font-size:.62rem;font-weight:800;}
+.pb-paid{background:var(--green-s);color:var(--green);}
+.pb-unpaid{background:var(--red-s);color:var(--red);}
+.pb-partial{background:var(--amber-s);color:var(--amber);}
+.pb-carry{background:var(--purple-s);color:var(--purple);}
+
+/* ── PAYMENT HISTORY ── */
+.pay-row{display:flex;align-items:center;gap:8px;padding:8px 15px;border-bottom:1px solid var(--border);font-size:.8rem;}
+.pay-row:last-child{border-bottom:none;}
+.pay-date{font-size:.72rem;color:var(--muted);min-width:76px;}
+.pay-amt{font-weight:700;color:var(--green);}
+.pay-note{font-size:.68rem;color:var(--muted);flex:1;}
+.pay-del{background:none;border:none;color:var(--red);font-size:.85rem;cursor:pointer;padding:0 3px;}
+
+/* ── ENTRY ── */
+.daybar{display:flex;align-items:center;gap:7px;padding:10px 15px;background:var(--blue-s);border-bottom:1px solid #c5d8ff;flex-wrap:wrap;}
+.daybar label{font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--blue);}
+.dinp{width:56px;padding:6px 8px;border-radius:8px;border:1.5px solid #c5d8ff;background:#fff;font-family:'Outfit',sans-serif;font-size:.88rem;font-weight:700;color:var(--ink);outline:none;text-align:center;}
+.dinp:focus{border-color:var(--blue);}
+.erow{display:flex;align-items:center;gap:5px;padding:8px 15px;border-bottom:1px solid var(--border);}
+.erow:last-child{border-bottom:none;}
+.ename{flex:0 0 70px;font-weight:600;font-size:.78rem;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.etag{display:block;font-size:.55rem;background:var(--amber-s);color:var(--amber);padding:1px 5px;border-radius:4px;font-weight:700;margin-top:2px;}
+.qbtns{display:flex;gap:3px;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none;flex:1;}
+.qbtns::-webkit-scrollbar{display:none;}
+.qsel{flex:1;height:32px;border-radius:8px;border:1.5px solid var(--border);background:#fff;color:var(--ink);font-size:.78rem;font-weight:700;padding:0 6px;font-family:'Outfit',sans-serif;outline:none;}
+.qsel:focus{border-color:var(--blue);}
+.darr{background:#fff;border:1.5px solid #c5d8ff;color:var(--blue);cursor:pointer;font-size:.9rem;padding:6px 10px;line-height:1;border-radius:8px;font-weight:800;}
+.darr:active{background:var(--blue-s);}
+.qb{min-width:30px;height:28px;border-radius:7px;border:1.5px solid var(--border);background:#fff;color:var(--ink);font-size:.68rem;font-weight:700;cursor:pointer;flex-shrink:0;padding:0 4px;}
+.qb:active{transform:scale(.92);}
+.qb.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.qb.on0{background:#fee2e2;color:#dc2626;border-color:#fca5a5;}
+.cinput{width:46px;height:28px;border-radius:7px;border:1.5px solid var(--border);background:var(--cream);text-align:center;font-family:'Outfit',sans-serif;font-size:.76rem;font-weight:700;color:var(--ink);outline:none;padding:0 3px;flex-shrink:0;}
+.cinput:focus{border-color:var(--blue);}
+.ehdr{padding:7px 15px;background:#eef3ff;border-bottom:1px solid var(--border);font-size:.78rem;font-weight:700;color:var(--blue);}
+
+/* ── CALENDAR ── */
+.cal{padding:7px 5px 11px;}
+.caldows{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:2px;}
+.caldow{text-align:center;font-size:.52rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:3px 0;}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+.calcell{min-height:44px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px 1px;background:var(--cream);cursor:pointer;}
+.calcell:active{background:var(--blue-s);}
+.calcell.emp{background:transparent;cursor:default;}
+.calcell.tc{outline:2px solid var(--blue);outline-offset:0;}
+.cdn{font-size:.58rem;color:var(--muted);font-weight:600;line-height:1;}
+.cdn.tn{color:var(--blue);font-weight:900;}
+.qchip{font-size:.6rem;font-weight:800;padding:1px 4px;border-radius:5px;line-height:1.3;}
+.qcf{background:#dcfce7;color:#15803d;}
+.qch{background:#fef3c7;color:#b45309;}
+.qc0{background:#f1f5f9;color:#94a3b8;}
+.qcc{background:var(--blue-s);color:var(--blue-d);}
+.qca{background:#fee2e2;color:#dc2626;}
+.chips{display:flex;gap:5px;flex-wrap:wrap;padding:9px 14px;border-bottom:1px solid var(--border);overflow-x:auto;}
+.chip{padding:4px 11px;border-radius:20px;border:1.5px solid var(--border);background:#fff;font-size:.68rem;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap;flex-shrink:0;}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.statstrip{display:flex;background:linear-gradient(90deg,#0891b2,#6ADEF3);}
+.ss{flex:1;text-align:center;padding:9px 2px;}
+.ssv{font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:800;color:#fff;display:block;}
+.ssl{font-size:.48rem;color:rgba(255,255,255,.6);letter-spacing:.09em;text-transform:uppercase;}
+
+/* ── BILL ── */
+.billhd{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-bottom:1px solid var(--border);}
+.billname{font-family:'Syne',sans-serif;font-size:.92rem;font-weight:700;color:var(--ink);}
+.billamt{font-family:'Outfit',sans-serif;font-size:1.3rem;font-weight:800;color:var(--green);}
+.billrow{display:flex;justify-content:space-between;padding:6px 15px;border-bottom:1px solid var(--border);font-size:.8rem;}
+.billrow:last-child{border-bottom:none;}
+.billrow.tot{background:var(--green-s);font-weight:800;color:var(--green);font-size:.86rem;border-top:2px solid #86efac;}
+.billrow.carry{background:var(--purple-s);font-weight:700;color:var(--purple);font-size:.82rem;}
+.billrow.bal{background:var(--red-s);font-weight:800;color:var(--red);font-size:.86rem;}
+.billrow.bal.paid{background:var(--green-s);color:var(--green);}
+.billrow.paid-row{background:#f0fdf4;}
+.bl{color:var(--muted);}.bv{font-weight:600;color:var(--ink);}
+.bill-sec-hd{padding:6px 15px;background:var(--blue-s);font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);border-bottom:1px solid #c5d8ff;}
+
+/* ── SETTINGS: MILK RATE ROWS ── */
+.milk-rate-row{display:flex;align-items:center;gap:8px;padding:8px 15px;border-bottom:1px solid var(--border);}
+.milk-rate-row:last-child{border-bottom:none;}
+.mrname{flex:1;font-size:.82rem;font-weight:600;color:var(--ink);}
+.mrinp{width:70px;padding:5px 8px;border-radius:8px;border:1.5px solid var(--border);background:var(--cream);font-family:'Outfit',sans-serif;font-size:.8rem;color:var(--ink);outline:none;text-align:center;}
+.mrinp:focus{border-color:var(--blue);}
+
+/* ── DASH ── */
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:11px;}
+.dbox{background:var(--card);border-radius:var(--r);padding:13px 14px;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;}
+.dic{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.dib{background:var(--blue-s);}.dig{background:var(--green-s);}.dia{background:var(--amber-s);}.dir{background:var(--red-s);}.dip{background:var(--purple-s);}
+.dval{font-family:'Outfit',sans-serif;font-size:1.25rem;font-weight:800;color:var(--ink);line-height:1.1;}
+.dlbl{font-size:.6rem;color:var(--muted);font-weight:600;}
+
+/* ── OVERLAYS ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;display:flex;align-items:flex-end;justify-content:center;}
+.sheet{background:var(--card);border-radius:22px 22px 0 0;width:100%;max-width:430px;padding:18px 15px calc(env(safe-area-inset-bottom,0px) + 22px);animation:su .22s ease;max-height:92vh;overflow-y:auto;}
+@keyframes su{from{transform:translateY(50px);opacity:0}to{transform:none;opacity:1}}
+.shandle{width:38px;height:3.5px;border-radius:2px;background:var(--border);margin:0 auto 14px;}
+.stitle{font-family:'Syne',sans-serif;font-weight:800;font-size:.95rem;color:var(--ink);margin-bottom:12px;text-align:center;}
+
+/* ── SHARE SHEET ── */
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:12px;}
+.sbtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 4px;border-radius:13px;border:none;background:var(--cream);cursor:pointer;}
+.sbtn:active{background:var(--blue-s);}
+.sbic{font-size:1.4rem;}
+.sblb{font-size:.56rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+.spreview{background:var(--cream);border-radius:11px;padding:12px;font-size:.75rem;color:var(--ink);white-space:pre-wrap;line-height:1.7;max-height:160px;overflow-y:auto;border:1.5px solid var(--border);margin-bottom:10px;}
+.stoggle{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--blue-s);border-radius:9px;margin-bottom:8px;cursor:pointer;border:none;width:100%;}
+.stoggle-txt{flex:1;font-size:.76rem;font-weight:700;color:var(--blue);text-align:left;}
+.stoggle-chk{width:18px;height:18px;border-radius:5px;border:2px solid var(--blue);background:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0;}
+.stoggle-chk.checked{background:var(--blue);color:#fff;}
+.shop-info-box{background:linear-gradient(135deg,#0d1b2a,#1a6ef5);border-radius:12px;padding:11px 14px;margin-bottom:10px;color:#fff;}
+.sib-name{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:800;}
+.sib-contact{font-size:.7rem;opacity:.8;margin-top:2px;}
+.qr-wrap{text-align:center;padding:8px 0 6px;}
+.qr-wrap img{width:130px;height:130px;border-radius:12px;border:2px solid var(--border);}
+.qr-note{font-size:.66rem;color:var(--muted);margin-top:4px;}
+
+/* Image share canvas */
+#imgCanvas{display:none;}
+
+/* ── TOAST ── */
+.toast-wrap{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);z-index:999;pointer-events:none;}
+.toast{background:#1c1108;color:#fff;padding:8px 18px;border-radius:18px;font-size:.78rem;font-weight:600;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(7px);transition:opacity .22s,transform .22s;white-space:nowrap;}
+.toast.on{opacity:1;transform:none;}
+.empty{text-align:center;padding:32px 18px;color:var(--muted);}
+.empty-ic{font-size:2.6rem;display:block;margin-bottom:7px;}
+.empty-tx{font-size:.82rem;font-style:italic;}
+.install-banner{background:linear-gradient(135deg,#0d1b2a,#1a6ef5);margin:0 0 11px;border-radius:var(--r);padding:13px 15px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow);}
+.cust-menu-wrap{position:relative;flex-shrink:0;}
+.cust-menu-btn{background:none;border:none;font-size:1.3rem;cursor:pointer;padding:4px 10px;color:var(--muted);font-weight:900;line-height:1;letter-spacing:-1px;}
+.cust-menu-drop{position:fixed;background:#fff;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,.25);z-index:9000;min-width:160px;overflow:hidden;border:1.5px solid var(--border);}
+.cust-menu-item{display:flex;align-items:center;gap:9px;padding:13px 16px;font-size:.84rem;font-weight:600;cursor:pointer;border-bottom:1px solid var(--border);color:var(--ink);background:#fff;}
+.cust-menu-item:last-child{border-bottom:none;}
+.cust-menu-item:active{background:var(--cream);}
+.cust-menu-item.del{color:var(--red);}
+.dragging{opacity:.35;border:2px dashed var(--blue)!important;}
+.drag-over{border-top:3px solid var(--blue)!important;}
+.install-ic{font-size:1.5rem;flex-shrink:0;}
+.install-txt{flex:1;}
+.install-txt b{font-size:.85rem;color:#fff;display:block;font-weight:700;}
+.install-txt span{font-size:.66rem;color:rgba(255,255,255,.65);}
+.install-close{background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:7px;padding:4px 9px;font-size:.7rem;cursor:pointer;font-family:'Outfit',sans-serif;font-weight:600;flex-shrink:0;}
+</style>
+</head>
+<body>
+<!-- LOGIN / REGISTER SCREEN -->
+<div id="authScreen" style="display:flex;position:fixed;inset:0;background:linear-gradient(160deg,#0d1b2a 0%,#1a3a5c 55%,#1a6ef5 100%);z-index:1000;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;border-radius:20px;padding:28px 22px;width:100%;max-width:360px;box-shadow:0 8px 40px rgba(0,0,0,.25)">
+    <div style="text-align:center;margin-bottom:18px">
+      <div style="font-size:2.4rem">🥛</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;color:var(--ink);margin-top:4px">Milk Delivery</div>
+      <div id="authTitle" style="font-size:.78rem;color:var(--muted);margin-top:4px;font-weight:600">Login karein</div>
+    </div>
+
+    <!-- Role selector (only on login, not register) -->
+    <div id="roleSelector" style="display:flex;gap:8px;margin-bottom:14px">
+      <button id="roleOwnerBtn" onclick="setAuthRole('owner')" style="flex:1;padding:10px 6px;border-radius:12px;border:2px solid var(--blue);background:var(--blue);color:#fff;font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer">👑 Owner</button>
+      <button id="roleHelperBtn" onclick="setAuthRole('helper')" style="flex:1;padding:10px 6px;border-radius:12px;border:2px solid var(--border);background:#fff;color:var(--muted);font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer">🚚 Delivery Helper</button>
+    </div>
+    <div class="fg"><label>User ID</label><input id="auth_email" type="text" autocapitalize="none" autocomplete="username" placeholder="e.g. luckydairy123"></div>
+    <div class="fg"><label>Password</label><input id="auth_pass" type="password" placeholder="Kam se kam 6 characters"></div>
+    <div id="authErr" style="color:var(--red);font-size:.74rem;margin-bottom:10px;display:none;font-weight:600"></div>
+    <button class="btn bb bw" id="authBtn" onclick="authSubmit()">🔓 Login</button>
+    <div style="text-align:center;margin-top:14px;font-size:.78rem;color:var(--muted)">
+      <span id="authToggleTxt">Account nahi hai?</span> <a href="#" onclick="authToggleMode();return false" style="color:var(--blue);font-weight:700;text-decoration:none" id="authToggleLink">Register karein</a>
+    </div>
+  </div>
+</div>
+
+<div class="app" style="display:none">
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="hdr-top">
+      <div class="logo-box">🥛</div>
+      <div class="logo-title" id="hdrShopName" style="flex:1;text-align:center">Milk Delivery</div>
+      <span id="syncDot" title="Cloud sync status" style="font-size:.9rem;opacity:.7;width:22px;text-align:center">☁️</span>
+    </div>
+    <div class="month-pill" style="margin:0 auto 9px;width:fit-content">
+      <button class="marr" onclick="chMonth(-1)">◀</button>
+      <span id="mlabel"></span>
+      <button class="marr" onclick="chMonth(1)">▶</button>
+    </div>
+    <div class="search-wrap">
+      <div class="search-box">
+        <span class="s-ic">🔍</span>
+        <input id="sinp" type="text" placeholder="Customer ya milk type search…"
+          oninput="onSearch()" onfocus="showDrop()" onblur="hideDrop()">
+        <button class="s-clr" id="sclr" style="display:none" onclick="clearSearch()">✕</button>
+      </div>
+      <div class="s-drop" id="sdrop" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- GROUP BAR -->
+  <div class="group-bar" id="groupBar"></div>
+
+  <div class="scroll" id="scroll"></div>
+  <div class="bnav" id="bnav"></div>
+
+  <!-- SHARE OVERLAY -->
+  <div class="overlay" id="shareOverlay" style="display:none" onclick="closeShare()">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="shandle"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div class="stitle" id="shareTitle" style="margin:0">📤 Share Bill</div>
+        <button onclick="closeShare()" style="background:var(--cream);border:none;border-radius:50%;width:30px;height:30px;font-size:1rem;cursor:pointer;color:var(--muted);display:flex;align-items:center;justify-content:center">✕</button>
+      </div>
+      <div class="shop-info-box" id="shareShopBox" style="display:none">
+        <div class="sib-name" id="shareShopName"></div>
+        <div class="sib-contact" id="shareShopContact"></div>
+      </div>
+      <button class="stoggle" onclick="toggleAllDays()">
+        <span style="font-size:1rem">📋</span>
+        <span class="stoggle-txt">Har din ki detail show karein</span>
+        <span class="stoggle-chk" id="allDaysChk"></span>
+      </button>
+      <div style="font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px">Text Share</div>
+      <div class="sgrid">
+        <button class="sbtn" onclick="shareVia('whatsapp')"><span class="sbic">💬</span><span class="sblb">WhatsApp</span></button>
+        <button class="sbtn" onclick="shareVia('sms')"><span class="sbic">📱</span><span class="sblb">SMS</span></button>
+        <button class="sbtn" onclick="shareVia('telegram')"><span class="sbic">✈️</span><span class="sblb">Telegram</span></button>
+        <button class="sbtn" onclick="shareVia('email')"><span class="sbic">📧</span><span class="sblb">Email</span></button>
+      </div>
+      <div style="font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px">Image Share</div>
+      <div class="sgrid">
+        <button class="sbtn" onclick="shareImageVia('whatsapp')"><span class="sbic">🖼️</span><span class="sblb">WA Image</span></button>
+        <button class="sbtn" onclick="shareImageVia('download')"><span class="sbic">⬇️</span><span class="sblb">Download</span></button>
+        <button class="sbtn" onclick="shareImageVia('native')"><span class="sbic">📲</span><span class="sblb">Share</span></button>
+        <button class="sbtn" onclick="copyShare()"><span class="sbic">📋</span><span class="sblb">Copy Text</span></button>
+      </div>
+      <div id="qrSection" style="display:none" class="qr-wrap">
+        <div style="font-size:.65rem;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em">Payment QR</div>
+        <img id="qrImg" src="" alt="QR">
+        <div class="qr-note">Customer ko yeh QR scan karke payment karein</div>
+      </div>
+      <div class="spreview" id="sharePreview"></div>
+    </div>
+  </div>
+
+  <!-- PAYMENT MODAL -->
+  <div class="overlay" id="payOverlay" style="display:none" onclick="closePay()">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="shandle"></div>
+      <div class="stitle" id="payTitle">💰 Payment Record</div>
+      <div id="payBalInfo" style="background:var(--blue-s);border-radius:10px;padding:10px 13px;margin-bottom:12px;font-size:.8rem;color:var(--blue);font-weight:600;"></div>
+      <div class="fg"><label>Payment Amount (₹)</label><input id="payAmt" type="number" min="0" placeholder="Kitna mila?"></div>
+      <div class="fg"><label>Date</label><input id="payDate" type="date"></div>
+      <div class="fg"><label>Note (optional)</label><input id="payNote" type="text" placeholder="Cash / Online / UPI…"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn bg bw" onclick="savePay()" style="flex:2">✅ Payment Save</button>
+        <button class="btn bpu bw" onclick="carryToNext()" style="flex:1" id="carryBtn">➡️ Next Month</button>
+      </div>
+      <button class="btn bgh bw" style="margin-top:8px" onclick="closePay()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- GROUP MODAL -->
+  <div class="overlay" id="groupOverlay" style="display:none" onclick="closeGroupModal()">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="shandle"></div>
+      <div class="stitle" id="groupModalTitle">Group</div>
+      <div id="groupModalBody"></div>
+    </div>
+  </div>
+
+  <canvas id="imgCanvas"></canvas>
+  <div class="toast-wrap"><div class="toast" id="toast"></div></div>
+</div>
+
+<!-- PDF generation libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+<!-- ── FIREBASE (AUTH + CLOUD SYNC) ── -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBZ1L4mPU2NTUzjV173ACUvlfXIy5TAdJY",
+  authDomain: "milk-delivery-ee87e.firebaseapp.com",
+  projectId: "milk-delivery-ee87e",
+  storageBucket: "milk-delivery-ee87e.firebasestorage.app",
+  messagingSenderId: "356533001810",
+  appId: "1:356533001810:web:19c134be4e06768ac1498b"
+};
+
+const fbApp = initializeApp(firebaseConfig);
+const db = getFirestore(fbApp);
+const auth = getAuth(fbApp);
+setPersistence(auth, browserLocalPersistence).catch(()=>{});
+
+function userDocRef(uid){ return doc(db, "users", uid, "milkdelivery", "data"); }
+
+window._fb = window._fb || {};
+window._fb.getDoc = (uid) => getDoc(userDocRef(uid));
+window._fb.setDoc = (uid, data) => setDoc(userDocRef(uid), data);
+window._fb.onSnapshot = (uid, cb) => onSnapshot(userDocRef(uid), { includeMetadataChanges: true }, cb);
+window._fb.signUp = (email, pass) => createUserWithEmailAndPassword(auth, email, pass);
+window._fb.signIn = (email, pass) => signInWithEmailAndPassword(auth, email, pass);
+window._fb.signOut = () => signOut(auth);
+window._fb.onAuthChange = (cb) => onAuthStateChanged(auth, cb);
+window._fb.ready = true;
+(window._fbReadyResolvers || []).forEach(r => r());
+window._fbReadyResolvers = [];
+</script>
+
+<script>
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DAYS7=["S","M","T","W","T","F","S"];
+const QTY_OPTS=[{l:"0",v:0},{l:"½",v:.5},{l:"1",v:1},{l:"1½",v:1.5},{l:"2",v:2},{l:"2½",v:2.5},{l:"3",v:3}];
+const DEF_MILKS=[{name:"Full Cream",rate:70},{name:"Toned",rate:55},{name:"Double Toned",rate:50},{name:"Buffalo",rate:80},{name:"Cow",rate:60},{name:"A2",rate:90}];
+
+function fQ(v){return{0:"0",.5:"½",1:"1",1.5:"1½",2:"2",2.5:"2½",3:"3"}[v]??String(v);}
+function daysIn(y,m){return new Date(y,m+1,0).getDate();}
+function firstDow(y,m){return new Date(y,m,1).getDay();}
+function ls(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch{return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch{}}
+function fbWaitReady(){
+  window._fb=window._fb||{};
+  window._fbReadyResolvers=window._fbReadyResolvers||[];
+  return new Promise(res=>{
+    if(window._fb.ready)res();else window._fbReadyResolvers.push(res);
+  });
+}
+function setSyncStatus(s){
+  const el=document.getElementById("syncDot");
+  if(!el)return;
+  if(s==="syncing"){el.textContent="🔄";el.title="Syncing...";}
+  else if(s==="synced"){el.textContent="☁️";el.title="Synced";}
+  else if(s==="offline"){el.textContent="⚠️";el.title="Offline - cloud sync failed";}
+}
+function fmtDate(s){if(!s)return"";const d=new Date(s);return`${d.getDate()} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getFullYear()}`;}
+function todayStr(){return new Date().toISOString().slice(0,10);}
+function mkKey(y,m){const cy=y??state.cy,cm=m??state.cm;return`${cy}-${String(cm+1).padStart(2,"0")}`;}
+function nextMkKey(){let m=state.cm+1,y=state.cy;if(m>11){m=0;y++;}return mkKey(y,m);}
+
+const today=new Date();
+
+// ── STATE ─────────────────────────────────────────────────────────────────
+// groups: [{id, name}]
+// customers: [{id, name, groupId, milkItems:[{milkName,rate,defaultQty}]}]
+// entries: {monthKey: {custId: {milkName: {day: qty}}}}
+// payments: {custId: [{date, amt, note, monthKey}]}
+// carry: {custId: {monthKey: amount}}   ← balance ADDED to this month from prev
+// carrySource: {custId: {monthKey: fromMonthKey}}  ← tracking where it came from
+let state={
+  tab:"home",
+  cy:today.getFullYear(),cm:today.getMonth(),
+  activeGroup:"all",
+  groups:ls("mk6_g",[]),
+  customers:ls("mk6_c",[]),
+  entries:ls("mk6_e",{}),
+  milkTypes:ls("mk6_m",DEF_MILKS),
+  payments:ls("mk6_p",{}),
+  carry:ls("mk6_carry",{}),
+  shop:ls("mk6_shop",{name:"",contact:"",qrUrl:""}),
+  deliveryUids:[],
+  entryDay:today.getDate(),
+  tmpE:{},
+  selCust:null,
+  shareId:null,
+  shareAllDays:false,
+  payingCid:null,
+  bannerHidden:ls("mk6_banner",false),
+};
+
+function save(){
+  lsSet("mk6_g",state.groups);lsSet("mk6_c",state.customers);
+  lsSet("mk6_e",state.entries);lsSet("mk6_m",state.milkTypes);
+  lsSet("mk6_p",state.payments);lsSet("mk6_carry",state.carry);
+  lsSet("mk6_shop",state.shop);
+  cloudSave();
+}
+
+// ── CLOUD SYNC (Firebase) ───────────────────────────────────────────────
+let currentUid=null;
+let currentEmail="";
+let dataUid=null;
+let isHelper=false;
+let helperPending=false;
+let helperShowAccount=false;
+let unsubCloud=null;
+let cloudTimer=null;
+let lastCloudUpdate=0;
+function cloudPayload(){
+  return{
+    groups:state.groups,customers:state.customers,entries:state.entries,
+    milkTypes:state.milkTypes,payments:state.payments,carry:state.carry,
+    shop:state.shop,deliveryUids:state.deliveryUids||[],updatedAt:Date.now()
+  };
+}
+function cloudSave(){
+  if(!dataUid||helperPending)return;
+  if(cloudTimer)clearTimeout(cloudTimer);
+  setSyncStatus("syncing");
+  cloudTimer=setTimeout(async()=>{
+    try{
+      await fbWaitReady();
+      const payload=cloudPayload();
+      await window._fb.setDoc(dataUid,payload);
+      lastCloudUpdate=payload.updatedAt;
+      setSyncStatus("synced");
+    }catch(e){
+      console.error("Cloud save failed",e);
+      setSyncStatus("offline");
+      if((e?.message||"").toLowerCase().includes("size")||(e?.code||"")==="invalid-argument"){
+        toast("⚠️ Data bahut bada hai, cloud sync fail hua. QR image chhota karein.");
+      }
+    }
+  },700);
+}
+function applyRemoteState(d){
+  if(!d)return;
+  if(d.groups)state.groups=d.groups;
+  if(d.customers)state.customers=d.customers;
+  if(d.entries)state.entries=d.entries;
+  if(d.milkTypes)state.milkTypes=d.milkTypes;
+  if(d.payments)state.payments=d.payments;
+  if(d.carry)state.carry=d.carry;
+  if(d.shop)state.shop=d.shop;
+  state.deliveryUids=d.deliveryUids||[];
+  lsSet("mk6_g",state.groups);lsSet("mk6_c",state.customers);
+  lsSet("mk6_e",state.entries);lsSet("mk6_m",state.milkTypes);
+  lsSet("mk6_p",state.payments);lsSet("mk6_carry",state.carry);
+  lsSet("mk6_shop",state.shop);
+}
+function listenCloud(){
+  try{
+    unsubCloud=window._fb.onSnapshot(dataUid,snap=>{
+      if(snap.metadata.hasPendingWrites)return;
+      const d=snap.data();
+      if(!d||d.updatedAt===lastCloudUpdate)return;
+      lastCloudUpdate=d.updatedAt;
+      applyRemoteState(d);
+      setSyncStatus("synced");
+      if(state.tab==="entry"||isHelper){
+        toast("🔄 Naya data sync hua - tab badal ke dekhein");
+      }else{
+        loadTmp();render();
+      }
+    });
+  }catch(e){console.error("Cloud listen failed",e);setSyncStatus("offline");}
+}
+async function initApp(){
+  setSyncStatus("syncing");
+  helperPending=false;
+  try{
+    await fbWaitReady();
+    const snap=await window._fb.getDoc(dataUid);
+    if(snap.exists()){
+      const d=snap.data();
+      applyRemoteState(d);
+      lastCloudUpdate=d.updatedAt||0;
+      setSyncStatus("synced");
+    }else if(isHelper){
+      helperPending=true;setSyncStatus("offline");
+    }else{
+      // Brand new user - start with empty state (don't carry over localStorage)
+      state.groups=[];state.customers=[];state.entries={};
+      state.payments={};state.carry={};
+      state.milkTypes=DEF_MILKS;state.shop={name:"",contact:"",qrUrl:""};
+      state.deliveryUids=[];
+      await window._fb.setDoc(dataUid,cloudPayload());
+      setSyncStatus("synced");
+    }
+  }catch(e){
+    console.error("Cloud init failed",e);
+    setSyncStatus("offline");
+    if(isHelper&&(e?.code==="permission-denied"))helperPending=true;
+  }
+  loadTmp();
+  render();
+  if(!helperPending)listenCloud();
+}
+
+// ── AUTH (Login / Register) ─────────────────────────────────────────────
+let authMode="login";
+let authRole="owner"; // "owner" or "helper"
+function setAuthRole(role){
+  authRole=role;
+  const ob=document.getElementById("roleOwnerBtn");
+  const hb=document.getElementById("roleHelperBtn");
+  const hint=document.getElementById("roleHint");
+  if(ob&&hb){
+    if(role==="owner"){
+      ob.style.background="var(--blue)";ob.style.color="#fff";ob.style.borderColor="var(--blue)";
+      hb.style.background="#fff";hb.style.color="var(--muted)";hb.style.borderColor="var(--border)";
+      if(hint)hint.innerHTML="👑 Owner: full app access<br>🚚 Helper: sirf entry + monthly access";
+    }else{
+      hb.style.background="var(--amber)";hb.style.color="#fff";hb.style.borderColor="var(--amber)";
+      ob.style.background="#fff";ob.style.color="var(--muted)";ob.style.borderColor="var(--border)";
+      if(hint)hint.innerHTML="🚚 Helper: Delivery man ke liye - sirf entry + monthly access";
+    }
+  }
+}
+function authToggleMode(){
+  authMode=authMode==="login"?"register":"login";
+  document.getElementById("authBtn").textContent=authMode==="login"?"🔓 Login":"📝 Register";
+  document.getElementById("authToggleTxt").textContent=authMode==="login"?"Account nahi hai?":"Account already hai?";
+  document.getElementById("authToggleLink").textContent=authMode==="login"?"Register karein":"Login karein";
+  document.getElementById("authTitle").textContent=authMode==="login"?"Login karein":"Naya Account banayein";
+  document.getElementById("authErr").style.display="none";
+  // Hide role selector on register (role doesn't matter for register)
+  const rs=document.getElementById("roleSelector");
+  if(rs)rs.style.display=authMode==="login"?"flex":"none";
+}
+function usernameToEmail(u){
+  const clean=u.trim().toLowerCase().replace(/[^a-z0-9_.]/g,"");
+  return clean+"@milkapp.local";
+}
+function fbAuthError(e){
+  const c=e?.code||"";
+  if(c.includes("user-not-found"))return"❌ User ID nahi mila. Pehle Register karein.";
+  if(c.includes("wrong-password")||c.includes("invalid-credential"))return"❌ User ID ya Password galat hai.";
+  if(c.includes("email-already-in-use"))return"❌ Ye User ID already register hai. Login karein.";
+  if(c.includes("weak-password"))return"❌ Password kam se kam 6 characters ka hona chahiye.";
+  if(c.includes("invalid-email"))return"❌ User ID sirf letters/numbers mein daalein (kam se kam 4 characters).";
+  if(c.includes("network"))return"❌ Internet connection check karein.";
+  return"❌ "+(e?.message||"Kuch error hua, dobara try karein.");
+}
+async function authSubmit(){
+  const uid=document.getElementById("auth_email").value.trim();
+  const pass=document.getElementById("auth_pass").value;
+  const err=document.getElementById("authErr");
+  const btn=document.getElementById("authBtn");
+  err.style.display="none";
+  if(!uid||!pass){err.textContent="❌ User ID aur Password dono daalein";err.style.display="block";return;}
+  if(uid.replace(/[^a-z0-9_.]/gi,"").length<4){err.textContent="❌ User ID kam se kam 4 characters ka ho (letters/numbers)";err.style.display="block";return;}
+  const email=usernameToEmail(uid);
+  btn.disabled=true;btn.textContent="⏳ Please wait...";
+  try{
+    await fbWaitReady();
+    if(authMode==="login")await window._fb.signIn(email,pass);
+    else await window._fb.signUp(email,pass);
+  }catch(e){
+    err.textContent=fbAuthError(e);err.style.display="block";
+    btn.disabled=false;btn.textContent=authMode==="login"?"🔓 Login":"📝 Register";
+  }
+}
+function logout(){
+  if(!confirm("Logout karna hai? Wapas login karna padega."))return;
+  if(unsubCloud){unsubCloud();unsubCloud=null;}
+  window._fb.signOut().then(()=>location.reload());
+}
+async function bootApp(){
+  await fbWaitReady();
+  window._fb.onAuthChange(async user=>{
+    if(user){
+      currentUid=user.uid;
+      currentEmail=(user.email||"").split("@")[0];
+      document.getElementById("authScreen").style.display="none";
+      document.querySelector(".app").style.display="";
+      isHelper=false;dataUid=currentUid;helperPending=false;helperShowAccount=false;
+
+      // If user chose helper role OR their doc has linkedOwnerUid, treat as helper
+      try{
+        const mySnap=await window._fb.getDoc(currentUid);
+        if(mySnap.exists()&&mySnap.data().linkedOwnerUid){
+          isHelper=true;dataUid=mySnap.data().linkedOwnerUid;
+        }else if(authRole==="helper"&&!mySnap.exists()){
+          // New helper registration - mark as pending
+          isHelper=true;helperPending=true;
+        }
+      }catch(e){console.error("Link check failed",e);}
+      initApp();
+    }else{
+      currentUid=null;dataUid=null;isHelper=false;
+      if(unsubCloud){unsubCloud();unsubCloud=null;}
+      document.getElementById("authScreen").style.display="flex";
+      document.querySelector(".app").style.display="none";
+    }
+  });
+}
+
+const TABS=[
+  {id:"home",ic:"🏠",lb:"Home"},
+  {id:"customers",ic:"👥",lb:"Customers"},
+  {id:"entry",ic:"✏️",lb:"Entry"},
+  {id:"monthly",ic:"📅",lb:"Monthly"},
+  {id:"bill",ic:"💰",lb:"Bill"},
+  {id:"reports",ic:"📊",lb:"Reports"},
+  {id:"settings",ic:"⚙️",lb:"Settings"},
+];
+
+// ── HELPERS ───────────────────────────────────────────────────────────────
+function getQ(cid,milkName,day,y,m){
+  return state.entries[mkKey(y,m)]?.[cid]?.[milkName]?.[day]??null;
+}
+function setQ(cid,milkName,day,v){
+  const mk=mkKey();
+  if(!state.entries[mk])state.entries[mk]={};
+  if(!state.entries[mk][cid])state.entries[mk][cid]={};
+  if(!state.entries[mk][cid][milkName])state.entries[mk][cid][milkName]={};
+  state.entries[mk][cid][milkName][day]=+v;save();
+}
+function milkItemStats(cid,milkName,rate,y,m){
+  const days=daysIn(y??state.cy,m??state.cm);
+  let total=0,cnt=0;
+  for(let d=1;d<=days;d++){const q=getQ(cid,milkName,d,y,m);if(q!==null){total+=q;if(q>0)cnt++;}}
+  return{total,cnt,amt:total*rate};
+}
+function custTotalStats(cid,y,m){
+  const c=state.customers.find(x=>x.id===cid);if(!c)return{total:0,amt:0};
+  let total=0,amt=0;
+  (c.milkItems||[]).forEach(mi=>{const s=milkItemStats(cid,mi.milkName,mi.rate,y,m);total+=s.total;amt+=s.amt;});
+  return{total,amt};
+}
+// Payments for a specific monthKey only
+function custPaidInMonth(cid,mk){
+  return(state.payments[cid]||[]).filter(p=>p.monthKey===mk).reduce((s,p)=>s+p.amt,0);
+}
+// Carry added TO this month (from prev month balance)
+function custCarryIn(cid,mk){
+  return(state.carry[cid]?.[mk])||0;
+}
+// Full balance for a month: bill + carry_in - paid
+function custBalance(cid,mk){
+  const ym=mk.split("-");const y=+ym[0],m=+ym[1]-1;
+  const {amt}=custTotalStats(cid,y,m);
+  const carry=custCarryIn(cid,mk);
+  const paid=custPaidInMonth(cid,mk);
+  return amt+carry-paid;
+}
+function custPayStatus(cid,mk){
+  const bal=custBalance(cid,mk);
+  const {amt}=custTotalStats(cid,...mk.split("-").map((v,i)=>i===1?+v-1:+v));
+  const carry=custCarryIn(cid,mk);
+  const total=amt+carry;
+  if(total===0&&bal===0)return"none";
+  if(bal<=0)return"paid";
+  if(custPaidInMonth(cid,mk)>0)return"partial";
+  return"unpaid";
+}
+
+// loadTmp defined later in entry section
+
+// Filtered customers by active group
+function filteredCustomers(){
+  if(state.activeGroup==="all")return state.customers;
+  return state.customers.filter(c=>c.groupId===state.activeGroup);
+}
+
+// ── TOAST ─────────────────────────────────────────────────────────────────
+let toastTimer;
+function toast(msg){
+  const el=document.getElementById("toast");
+  el.textContent=msg;el.classList.add("on");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("on"),2200);
+}
+
+// ── MONTH ─────────────────────────────────────────────────────────────────
+function chMonth(d){
+  state.cm+=d;
+  if(state.cm>11){state.cm=0;state.cy++;}
+  if(state.cm<0){state.cm=11;state.cy--;}
+  document.getElementById("mlabel").textContent=MONTHS[state.cm].slice(0,3)+" "+state.cy;
+  render();
+}
+
+// ── SEARCH ────────────────────────────────────────────────────────────────
+function onSearch(){const v=document.getElementById("sinp").value;document.getElementById("sclr").style.display=v?"":"none";renderDrop(v);}
+function showDrop(){renderDrop(document.getElementById("sinp").value);}
+function hideDrop(){setTimeout(()=>document.getElementById("sdrop").style.display="none",200);}
+function clearSearch(){document.getElementById("sinp").value="";document.getElementById("sclr").style.display="none";document.getElementById("sdrop").style.display="none";}
+function renderDrop(q){
+  const drop=document.getElementById("sdrop");
+  if(!q.trim()){drop.style.display="none";return;}
+  const ql=q.toLowerCase();
+  const res=state.customers.filter(c=>c.name.toLowerCase().includes(ql)||(c.milkItems||[]).some(mi=>mi.milkName.toLowerCase().includes(ql)));
+  if(!res.length){drop.innerHTML=`<div class="s-item"><span style="color:var(--muted);font-size:.82rem">No results for "${q}"</span></div>`;}
+  else{
+    const mk=mkKey();
+    drop.innerHTML=res.map(c=>{
+      const {total,amt}=custTotalStats(c.id);
+      const bal=custBalance(c.id,mk);
+      const st=custPayStatus(c.id,mk);
+      const sb=st==="paid"?`<span class="pay-badge pb-paid">✅ Paid</span>`:st==="partial"?`<span class="pay-badge pb-partial">⚡ Partial</span>`:st==="unpaid"?`<span class="pay-badge pb-unpaid">❌ Unpaid</span>`:"";
+      const grp=state.groups.find(g=>g.id===c.groupId);
+      return`<div class="s-item" onclick="gotoCustomer('${c.id}')">
+        <div class="s-av">${c.name[0].toUpperCase()}</div>
+        <div style="flex:1">
+          <div class="s-name">${c.name}${grp?`<span class="s-tag">${grp.name}</span>`:""} ${sb}</div>
+          <div class="s-meta">${total.toFixed(1)}L · Bill ₹${amt.toFixed(0)} · Bal ₹${bal.toFixed(0)}</div>
+        </div>
+        <button class="btn bgh bsm bico" onclick="event.stopPropagation();openShare('${c.id}')">📤</button>
+      </div>`;
+    }).join("");
+  }
+  drop.style.display="block";
+}
+function gotoCustomer(id){
+  clearSearch();
+  if(isHelper){
+    state.selCust=id;state.tab="monthly";
+    if(!state.expandedCusts)state.expandedCusts=new Set();
+    state.expandedCusts.clear();state.expandedCusts.add(id);
+    render();return;
+  }
+  const t=state.tab;
+  if(t==="customers"){
+    // Expand card in customers tab
+    if(!state.expandedCustCards)state.expandedCustCards={};
+    Object.keys(state.expandedCustCards).forEach(k=>state.expandedCustCards[k]=false);
+    state.expandedCustCards[id]=true;
+    render();
+    setTimeout(()=>{
+      const el=document.querySelector(`[data-cid="${id}"]`);
+      if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
+    },100);
+  }else if(t==="bill"){
+    if(!state.expandedBills)state.expandedBills=new Set();
+    state.expandedBills.clear();state.expandedBills.add(id);
+    render();
+    setTimeout(()=>{
+      const el=document.getElementById(`billcard_${id}`);
+      if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
+    },100);
+  }else if(t==="entry"){
+    // Scroll to customer row in entry
+    render();
+    setTimeout(()=>{
+      const el=document.querySelector(`[data-entrycid="${id}"]`);
+      if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
+    },100);
+  }else{
+    // Default: go to monthly and expand
+    state.selCust=id;state.tab="monthly";
+    if(!state.expandedCusts)state.expandedCusts=new Set();
+    state.expandedCusts.clear();state.expandedCusts.add(id);
+    render();
+    setTimeout(()=>{
+      const el=document.querySelector(`[data-moncid="${id}"]`);
+      if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
+    },100);
+  }
+}
+
+// ── GROUPS ────────────────────────────────────────────────────────────────
+function renderGroupBar(){
+  const bar=document.getElementById("groupBar");
+  let opts=`<option value="all" ${state.activeGroup==="all"?"selected":""}>👥 All Customers</option>`;
+  state.groups.forEach(g=>{
+    opts+=`<option value="${g.id}" ${state.activeGroup===g.id?"selected":""}>${g.name}</option>`;
+  });
+  bar.innerHTML=`<select class="gsel" onchange="setGroup(this.value)">${opts}</select>
+    <button class="btn bgh bsm" onclick="openGroupModal('manage')">⚙️ Groups</button>`;
+}
+function setGroup(id){state.activeGroup=id;render();}
+function openGroupModal(mode,gid){
+  const modal=document.getElementById("groupOverlay");
+  const title=document.getElementById("groupModalTitle");
+  const body=document.getElementById("groupModalBody");
+  if(mode==="add"){
+    title.textContent="➕ New Group";
+    body.innerHTML=`<div class="fg"><label>Group Name</label><input id="gname_inp" type="text" placeholder="e.g. Area A, Morning Route…"></div>
+      <button class="btn bb bw" onclick="addGroup()">+ Add Group</button>`;
+  } else if(mode==="manage"){
+    title.textContent="⚙️ Manage Groups";
+    const rows=state.groups.length?state.groups.map(g=>`
+      <div style="display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--border)">
+        <span style="flex:1;font-size:.85rem;font-weight:600">${g.name}</span>
+        <span style="font-size:.7rem;color:var(--muted)">${state.customers.filter(c=>c.groupId===g.id).length} customers</span>
+        <button class="btn br bsm bico" onclick="delGroup('${g.id}')">✕</button>
+      </div>`).join(""):`<div class="empty"><span class="empty-ic">📁</span><p class="empty-tx">No groups yet</p></div>`;
+    body.innerHTML=rows+`<button class="btn bb bw" style="margin-top:12px" onclick="openGroupModal('add')">+ Add New Group</button>`;
+  }
+  modal.style.display="flex";
+}
+function closeGroupModal(){document.getElementById("groupOverlay").style.display="none";}
+function addGroup(){
+  const name=document.getElementById("gname_inp")?.value.trim();
+  if(!name){toast("Group name daalna zaruri hai");return;}
+  state.groups.push({id:"g"+Date.now(),name});
+  save();toast("✅ Group "+name+" added!");closeGroupModal();render();
+}
+function delGroup(id){
+  if(!confirm("Group delete karein? Customers ka group hata diya jayega."))return;
+  state.groups=state.groups.filter(g=>g.id!==id);
+  state.customers.forEach(c=>{if(c.groupId===id)c.groupId=null;});
+  save();render();closeGroupModal();
+}
+
+// ── SHARE TEXT ────────────────────────────────────────────────────────────
+function buildShareText(cid,allDays){
+  const c=state.customers.find(x=>x.id===cid);if(!c)return"";
+  const mk=mkKey();const days=daysIn(state.cy,state.cm);
+  const carry=custCarryIn(cid,mk);const paid=custPaidInMonth(cid,mk);
+  const{amt}=custTotalStats(cid);const bal=custBalance(cid,mk);
+  const line="━━━━━━━━━━━━━━━━━━━━━━";
+  let lines=[];
+  if(state.shop.name)lines.push(`🏪 *${state.shop.name}*`);
+  if(state.shop.contact)lines.push(`📞 ${state.shop.contact}`);
+  lines.push(line);
+  lines.push(`🥛 *Milk Bill* 🥛`);
+  lines.push(line);
+  lines.push(`*Customer :* ${c.name}`);
+  lines.push(`*Month    :* ${MONTHS[state.cm]} ${state.cy}`);
+  lines.push(line);
+  let gTotal=0,gAmt=0;
+  (c.milkItems||[]).forEach(mi=>{
+    const s=milkItemStats(cid,mi.milkName,mi.rate);
+    gTotal+=s.total;gAmt+=s.amt;
+    lines.push(``,`🥛 *${mi.milkName}* (₹${mi.rate}/L)`);
+    if(allDays){
+      for(let d=1;d<=days;d++){
+        const q=getQ(cid,mi.milkName,d);
+        if(q!==null&&q>0){
+          const dn=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date(state.cy,state.cm,d).getDay()];
+          lines.push(`  ${String(d).padStart(2," ")} ${dn}: ${fQ(q)} L = ₹${(q*mi.rate).toFixed(2)}`);
+        }
+      }
+    }else{
+      const bd={};
+      for(let d=1;d<=days;d++){const q=getQ(cid,mi.milkName,d);if(q!==null&&q>0){const k=fQ(q)+"L";bd[k]=(bd[k]||0)+1;}}
+      Object.entries(bd).forEach(([k,v])=>lines.push(`  ${k} × ${v} days`));
+    }
+    lines.push(`  *Total : ${s.total.toFixed(1)} L = ₹${s.amt.toFixed(2)}*`);
+  });
+  lines.push(line);
+  lines.push(`*Total Amount :* ${gTotal.toFixed(1)} L = ₹${gAmt.toFixed(2)}`);
+  if(carry>0){
+    lines.push(`*Prev Balance :* ₹${carry.toFixed(2)}`);
+    lines.push(`*Total        :* ₹${(gAmt+carry).toFixed(2)}`);
+  }
+  if(paid>0)lines.push(`*Amount Paid  :* ₹${paid.toFixed(2)}`);
+  lines.push(line);
+  lines.push(bal<=0?`*Status : ✅ PAID*`:`*Status : ❌ UNPAID*`);
+  return lines.join("\n");
+}
+
+function toggleAllDays(){
+  state.shareAllDays=!state.shareAllDays;
+  document.getElementById("allDaysChk").className="stoggle-chk"+(state.shareAllDays?" checked":"");
+  document.getElementById("sharePreview").textContent=buildShareText(state.shareId,state.shareAllDays);
+}
+function openShare(id){
+  state.shareId=id;state.shareAllDays=false;
+  const c=state.customers.find(x=>x.id===id);
+  document.getElementById("shareTitle").textContent="📤 Share Bill — "+(c?.name||"");
+  document.getElementById("allDaysChk").className="stoggle-chk";
+  document.getElementById("sharePreview").textContent=buildShareText(id,false);
+  const shopBox=document.getElementById("shareShopBox");
+  if(state.shop.name||state.shop.contact){
+    shopBox.style.display="block";
+    document.getElementById("shareShopName").textContent="🏪 "+(state.shop.name||"");
+    document.getElementById("shareShopContact").textContent=state.shop.contact?"📞 "+state.shop.contact:"";
+  }else shopBox.style.display="none";
+  const qrSec=document.getElementById("qrSection");
+  if(state.shop.qrUrl){qrSec.style.display="block";document.getElementById("qrImg").src=state.shop.qrUrl;}
+  else qrSec.style.display="none";
+  document.getElementById("shareOverlay").style.display="flex";
+}
+function closeShare(){document.getElementById("shareOverlay").style.display="none";state.shareId=null;}
+function shareVia(p){
+  const text=buildShareText(state.shareId,state.shareAllDays);
+  const enc=encodeURIComponent(text);
+  const urls={whatsapp:`https://wa.me/?text=${enc}`,sms:`sms:?body=${enc}`,telegram:`https://t.me/share/url?text=${enc}`,email:`mailto:?subject=Milk Bill&body=${enc}`};
+  if(urls[p])window.open(urls[p],"_blank");
+  closeShare();
+}
+function copyShare(){
+  const text=buildShareText(state.shareId,state.shareAllDays);
+  if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>{toast("✅ Copied!");closeShare();});
+  else toast("Copy failed");
+}
+
+// ── IMAGE BILL GENERATOR (HD, Attractive, Calendar, QR) ──────────────────
+function generateBillImage(cid,allDays){
+  return new Promise(resolve=>{
+    const c=state.customers.find(x=>x.id===cid);if(!c){resolve(null);return;}
+    const canvas=document.getElementById("imgCanvas");
+    const ctx=canvas.getContext("2d");
+    const days=daysIn(state.cy,state.cm);
+    const mk=mkKey();
+    const carry=custCarryIn(cid,mk);
+    const paid=custPaidInMonth(cid,mk);
+    const {amt:curBill,total:gTotal}=custTotalStats(cid);
+    const totalDue=curBill+carry; // prev + current combined
+    const bal=custBalance(cid,mk);
+    const isPaid=bal<=0;
+
+    // ── Scale factor for HD ──
+    const SC=2; // 2x pixel density
+    const W=520; // logical width
+    const PAD=28;
+    const cx=W*SC; // canvas pixels
+
+    // ── Collect per-milk calendar data ──
+    const milkCalData={};
+    (c.milkItems||[]).forEach(mi=>{
+      const arr=[];
+      for(let d=1;d<=days;d++){const q=getQ(cid,mi.milkName,d);arr.push({d,q});}
+      milkCalData[mi.milkName]=arr;
+    });
+
+    // ── Estimate height - new order: hdr, cust, calendar(s), milk, summary, QR, footer ──
+    let logH=110;
+    if(state.shop.name)logH+=36;
+    if(state.shop.contact)logH+=24;
+    logH+=20;
+    logH+=80; // customer info
+    // calendar(s) - one per milk type
+    const calBlockH=60+Math.ceil((days+firstDow(state.cy,state.cm))/7)*52+24;
+    logH+=calBlockH*(c.milkItems||[]).length;
+    // milk detail rows
+    (c.milkItems||[]).forEach(mi=>{
+      logH+=44;
+      if(allDays){for(let d=1;d<=days;d++){const q=getQ(cid,mi.milkName,d);if(q!==null&&q>0)logH+=28;}}
+      else{const bd={};for(let d=1;d<=days;d++){const q=getQ(cid,mi.milkName,d);if(q!==null&&q>0){const k=fQ(q);bd[k]=(bd[k]||0)+1;}}logH+=Math.max(1,Object.keys(bd).length)*28;}
+      logH+=32;
+    });
+    logH+=30; // divider
+    logH+=38; // current bill
+    if(carry>0)logH+=38+52;
+    else logH+=52;
+    if(paid>0)logH+=36;
+    logH+=80;
+    if(state.shop.qrUrl)logH+=260;
+    logH+=50;
+
+    canvas.width=cx;
+    canvas.height=logH*SC;
+    ctx.scale(SC,SC);
+
+    // ── BACKGROUND ──
+    ctx.fillStyle="#f8faff";
+    ctx.fillRect(0,0,W,logH);
+    ctx.strokeStyle="rgba(26,110,245,.04)";ctx.lineWidth=1;
+    for(let gx=0;gx<W;gx+=20){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,logH);ctx.stroke();}
+    for(let gy=0;gy<logH;gy+=20){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke();}
+
+    // ── HEADER GRADIENT ──
+    const hdrH=100;
+    const grad=ctx.createLinearGradient(0,0,W,hdrH);
+    grad.addColorStop(0,"#0d1b2a");grad.addColorStop(.55,"#1a3a5c");grad.addColorStop(1,"#1a6ef5");
+    ctx.fillStyle=grad;
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(W,0);ctx.lineTo(W,hdrH);
+    ctx.bezierCurveTo(W*.75,hdrH+18,W*.25,hdrH-8,0,hdrH+6);
+    ctx.closePath();ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.06)";
+    ctx.beginPath();ctx.arc(W-10,hdrH-10,50,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(30,10,30,0,Math.PI*2);ctx.fill();
+
+    let y=0;
+    // Shop name (centered)
+    y+=38;
+    ctx.font="bold 22px Arial,sans-serif";ctx.fillStyle="#ffffff";ctx.textAlign="center";
+    ctx.fillText("🥛 "+(state.shop.name||"Milk Delivery"),W/2,y);
+    if(state.shop.contact){
+      y+=22;ctx.font="14px Arial,sans-serif";ctx.fillStyle="rgba(255,255,255,.75)";
+      ctx.fillText("📞 "+state.shop.contact,W/2,y);
+    }
+    ctx.textAlign="left";
+    y+=hdrH-y+10;
+
+    // ── CUSTOMER INFO CARD ──
+    ctx.fillStyle="#ffffff";
+    ctx.shadowColor="rgba(26,110,245,.1)";ctx.shadowBlur=12;ctx.shadowOffsetY=3;
+    _rr(ctx,PAD,y,W-PAD*2,64,14);ctx.fill();
+    ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+    const av=ctx.createLinearGradient(PAD+10,y+12,PAD+50,y+52);
+    av.addColorStop(0,"#1a6ef5");av.addColorStop(1,"#5ba0ff");
+    ctx.fillStyle=av;_rr(ctx,PAD+10,y+12,40,40,10);ctx.fill();
+    ctx.font="bold 18px Arial,sans-serif";ctx.fillStyle="#fff";ctx.textAlign="center";
+    ctx.fillText((c.name||"?")[0].toUpperCase(),PAD+30,y+37);
+    ctx.textAlign="left";
+    ctx.font="bold 16px Arial,sans-serif";ctx.fillStyle="#1c1108";
+    ctx.fillText(c.name||"Customer",PAD+60,y+30);
+    ctx.font="12px Arial,sans-serif";ctx.fillStyle="#8a9bb0";
+    ctx.fillText("Bill for "+MONTHS[state.cm]+" "+state.cy,PAD+60,y+48);
+    y+=76;
+
+    // ── CALENDARS (one per milk type) ──
+    (c.milkItems||[]).forEach((mi,mIdx)=>{
+      if(mIdx>0){
+        ctx.strokeStyle="#e0e8f4";ctx.lineWidth=1;
+        ctx.beginPath();ctx.moveTo(PAD,y);ctx.lineTo(W-PAD,y);ctx.stroke();
+        y+=8;
+      }
+      ctx.font="bold 14px Arial,sans-serif";ctx.fillStyle="#1a3a5c";ctx.textAlign="left";
+      ctx.fillText("📅 "+(c.milkItems.length>1?mi.milkName+" — ":"")+MONTHS[state.cm]+" "+state.cy,PAD,y+18);
+      y+=28;
+      const CDOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+      const cw=Math.floor((W-PAD*2)/7);const ch=46;
+      CDOW.forEach((d,i)=>{
+        ctx.fillStyle="#e8f0ff";_rr(ctx,PAD+i*cw,y,cw-2,22,4);ctx.fill();
+        ctx.font="bold 11px Arial,sans-serif";ctx.fillStyle="#1a6ef5";ctx.textAlign="center";
+        ctx.fillText(d,PAD+i*cw+cw/2-1,y+15);
+      });
+      ctx.textAlign="left";y+=26;
+      const fd=firstDow(state.cy,state.cm);
+      let col=fd,row=0;
+      for(let d=1;d<=days;d++){
+        const q=getQ(cid,mi.milkName,d);
+        const cx2=PAD+col*cw;const cy2=y+row*ch;
+        if(q!==null&&q>0){
+          const g2=ctx.createLinearGradient(cx2,cy2,cx2+cw-2,cy2+ch-2);
+          if([.5,1.5,2.5].includes(q)){g2.addColorStop(0,"#fef9c3");g2.addColorStop(1,"#fde68a");}
+          else{g2.addColorStop(0,"#dcfce7");g2.addColorStop(1,"#86efac");}
+          ctx.fillStyle=g2;
+        }else if(q===0){ctx.fillStyle="#fee2e2";}
+        else{ctx.fillStyle="#f8faff";}
+        _rr(ctx,cx2,cy2,cw-2,ch-2,6);ctx.fill();
+        if(today.getFullYear()===state.cy&&today.getMonth()===state.cm&&today.getDate()===d){
+          ctx.strokeStyle="#1a6ef5";ctx.lineWidth=2;_rr(ctx,cx2,cy2,cw-2,ch-2,6);ctx.stroke();ctx.lineWidth=1;
+        }
+        ctx.font="bold 12px Arial,sans-serif";
+        ctx.fillStyle=q!==null&&q>0?"#166534":"#8a9bb0";
+        ctx.textAlign="center";ctx.fillText(d,cx2+cw/2-1,cy2+16);
+        if(q!==null&&q>0){
+          ctx.font="bold 13px Arial,sans-serif";ctx.fillStyle="#15803d";
+          ctx.fillText(fQ(q)+"L",cx2+cw/2-1,cy2+34);
+        }else if(q===0){
+          ctx.font="11px Arial,sans-serif";ctx.fillStyle="#dc2626";ctx.fillText("0",cx2+cw/2-1,cy2+32);
+        }
+        ctx.textAlign="left";
+        col++;if(col===7){col=0;row++;}
+      }
+      const calRows=row+(col>0?1:0);
+      y+=calRows*ch+16;
+    });
+
+    // ── DIVIDER ──
+    ctx.strokeStyle="#e0e8f4";ctx.lineWidth=1.5;ctx.setLineDash([6,4]);
+    ctx.beginPath();ctx.moveTo(PAD,y+6);ctx.lineTo(W-PAD,y+6);ctx.stroke();
+    ctx.setLineDash([]);y+=20;
+
+    // ── MILK DETAIL ROWS ──
+    (c.milkItems||[]).forEach(mi=>{
+      ctx.fillStyle="#fef3c7";_rr(ctx,PAD,y,W-PAD*2,32,8);ctx.fill();
+      ctx.font="bold 14px Arial,sans-serif";ctx.fillStyle="#92400e";
+      ctx.fillText("🔹 "+mi.milkName,PAD+10,y+21);
+      ctx.textAlign="right";ctx.font="13px Arial,sans-serif";ctx.fillStyle="#b45309";
+      ctx.fillText("₹"+mi.rate+"/L",W-PAD-6,y+21);
+      ctx.textAlign="left";y+=36;
+      if(allDays){
+        for(let d=1;d<=days;d++){
+          const q=getQ(cid,mi.milkName,d);
+          if(q!==null&&q>0){
+            const dn=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date(state.cy,state.cm,d).getDay()];
+            if(d%2===0){ctx.fillStyle="rgba(240,244,255,.8)";ctx.fillRect(PAD,y,W-PAD*2,24);ctx.fill();}
+            ctx.font="13px Arial,sans-serif";ctx.fillStyle="#3d4d60";
+            ctx.fillText(`  Day ${String(d).padStart(2," ")} ${dn}: ${fQ(q)} L`,PAD+8,y+17);
+            ctx.textAlign="right";ctx.fillStyle="#16a34a";
+            ctx.fillText("₹"+(q*mi.rate).toFixed(2),W-PAD-6,y+17);
+            ctx.textAlign="left";y+=26;
+          }
+        }
+      }else{
+        const bd={};
+        for(let d=1;d<=days;d++){const q=getQ(cid,mi.milkName,d);if(q!==null&&q>0){const k=fQ(q);bd[k]=(bd[k]||0)+1;}}
+        Object.entries(bd).forEach(([k,v],i)=>{
+          if(i%2===0){ctx.fillStyle="rgba(240,244,255,.6)";ctx.fillRect(PAD,y,W-PAD*2,24);ctx.fill();}
+          ctx.font="13px Arial,sans-serif";ctx.fillStyle="#3d4d60";
+          ctx.fillText(`  ${k} L × ${v} days = ${(parseFloat(k)*v).toFixed(1)} L`,PAD+8,y+17);
+          ctx.textAlign="right";ctx.fillStyle="#16a34a";
+          ctx.fillText("₹"+(parseFloat(k)*mi.rate*v).toFixed(2),W-PAD-6,y+17);
+          ctx.textAlign="left";y+=26;
+        });
+      }
+      const s=milkItemStats(cid,mi.milkName,mi.rate);
+      ctx.fillStyle="#f0fdf4";ctx.fillRect(PAD,y,W-PAD*2,26);
+      ctx.font="bold 13px Arial,sans-serif";ctx.fillStyle="#15803d";
+      ctx.fillText("  Subtotal: "+s.total.toFixed(1)+" L",PAD+8,y+18);
+      ctx.textAlign="right";ctx.fillText("₹"+s.amt.toFixed(2),W-PAD-6,y+18);
+      ctx.textAlign="left";y+=32;
+    });
+
+    // ── SUMMARY ──
+    ctx.strokeStyle="#e0e8f4";ctx.lineWidth=1.5;ctx.setLineDash([6,4]);
+    ctx.beginPath();ctx.moveTo(PAD,y+6);ctx.lineTo(W-PAD,y+6);ctx.stroke();
+    ctx.setLineDash([]);y+=20;
+
+    // Current bill row (green)
+    ctx.fillStyle="#f0fdf4";ctx.fillRect(PAD,y,W-PAD*2,32);
+    ctx.font="14px Arial,sans-serif";ctx.fillStyle="#15803d";ctx.textAlign="left";
+    ctx.fillText("Current Bill",PAD+10,y+13);
+    ctx.font="12px Arial,sans-serif";ctx.fillStyle="#86efac";
+    ctx.fillText(gTotal.toFixed(1)+" L",PAD+10,y+27);
+    ctx.font="bold 15px Arial,sans-serif";ctx.fillStyle="#16a34a";ctx.textAlign="right";
+    ctx.fillText("₹"+curBill.toFixed(2),W-PAD-10,y+20);
+    ctx.textAlign="left";y+=38;
+
+    // Prev balance row
+    if(carry>0){
+      ctx.fillStyle="#f5f0ff";ctx.fillRect(PAD,y,W-PAD*2,32);
+      ctx.font="14px Arial,sans-serif";ctx.fillStyle="#7c3aed";ctx.textAlign="left";
+      ctx.fillText("Previous Balance",PAD+10,y+21);
+      ctx.font="bold 15px Arial,sans-serif";ctx.fillStyle="#7c3aed";ctx.textAlign="right";
+      ctx.fillText("₹"+carry.toFixed(2),W-PAD-10,y+21);
+      ctx.textAlign="left";y+=38;
+    }
+
+    // ── TOTAL BOX (Blue) ──
+    const tBoxH=42;
+    const tGrad=ctx.createLinearGradient(PAD,y,W-PAD,y+tBoxH);
+    tGrad.addColorStop(0,"#1a3a5c");tGrad.addColorStop(1,"#1a6ef5");
+    ctx.fillStyle=tGrad;_rr(ctx,PAD,y,W-PAD*2,tBoxH,10);ctx.fill();
+    ctx.font="13px Arial,sans-serif";ctx.fillStyle="rgba(255,255,255,.8)";ctx.textAlign="left";
+    ctx.fillText("Total",PAD+12,y+16);
+    ctx.font="bold 18px Arial,sans-serif";ctx.fillStyle="#fff";ctx.textAlign="right";
+    ctx.fillText("₹"+totalDue.toFixed(2),W-PAD-12,y+30);
+    ctx.textAlign="left";y+=tBoxH+10;
+
+    // Paid row
+    if(paid>0){
+      ctx.fillStyle="#f0fdf4";ctx.fillRect(PAD,y,W-PAD*2,30);
+      ctx.font="14px Arial,sans-serif";ctx.fillStyle="#16a34a";ctx.textAlign="left";
+      ctx.fillText("✅ Amount Paid",PAD+10,y+20);
+      ctx.font="bold 15px Arial,sans-serif";ctx.fillStyle="#16a34a";ctx.textAlign="right";
+      ctx.fillText("₹"+paid.toFixed(2),W-PAD-10,y+20);
+      ctx.textAlign="left";y+=36;
+    }
+
+    // ── BALANCE BOX (Red) ──
+    y+=6;
+    const bbH=48;
+    if(isPaid){
+      const bbGrad=ctx.createLinearGradient(PAD,y,W-PAD,y+bbH);
+      bbGrad.addColorStop(0,"#16a34a");bbGrad.addColorStop(1,"#22c55e");
+      ctx.fillStyle=bbGrad;_rr(ctx,PAD,y,W-PAD*2,bbH,12);ctx.fill();
+      ctx.font="bold 20px Arial,sans-serif";ctx.fillStyle="#fff";ctx.textAlign="center";
+      ctx.fillText("✅  FULLY PAID",W/2,y+31);
+    }else{
+      const bbGrad=ctx.createLinearGradient(PAD,y,W-PAD,y+bbH);
+      bbGrad.addColorStop(0,"#dc2626");bbGrad.addColorStop(1,"#ef4444");
+      ctx.fillStyle=bbGrad;_rr(ctx,PAD,y,W-PAD*2,bbH,12);ctx.fill();
+      ctx.font="bold 14px Arial,sans-serif";ctx.fillStyle="rgba(255,255,255,.85)";ctx.textAlign="left";
+      ctx.fillText("Balance",PAD+14,y+20);
+      ctx.font="bold 22px Arial,sans-serif";ctx.fillStyle="#fff";
+      ctx.fillText("₹"+bal.toFixed(2),PAD+14,y+40);
+      ctx.font="bold 14px Arial,sans-serif";ctx.textAlign="right";
+      ctx.fillText("❌ UNPAID",W-PAD-14,y+30);
+    }
+    ctx.textAlign="left";y+=bbH+20;
+
+    // ── QR CODE ──
+    if(state.shop.qrUrl){
+      const qrBoxH=260;
+      const qrSize=W-PAD*2-40;
+      ctx.fillStyle="#ffffff";
+      ctx.shadowColor="rgba(26,110,245,.1)";ctx.shadowBlur=12;ctx.shadowOffsetY=3;
+      _rr(ctx,PAD,y,W-PAD*2,qrBoxH,14);ctx.fill();
+      ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+      ctx.font="bold 14px Arial,sans-serif";ctx.fillStyle="#1a3a5c";ctx.textAlign="center";
+      ctx.fillText("Scan to Pay",W/2,y+26);
+      ctx.font="12px Arial,sans-serif";ctx.fillStyle="#8a9bb0";
+      ctx.fillText("UPI / PhonePe / GPay",W/2,y+44);
+      const qrImg=new Image();
+      qrImg.crossOrigin="anonymous";
+      qrImg.onload=()=>{
+        ctx.drawImage(qrImg,W/2-qrSize/2,y+54,qrSize,qrSize);
+        ctx.textAlign="left";
+        _drawFooter(ctx,W,logH,PAD,state.shop);
+        resolve(canvas.toDataURL("image/png",1.0));
+      };
+      qrImg.onerror=()=>{
+        ctx.font="13px Arial,sans-serif";ctx.fillStyle="#dc2626";ctx.textAlign="center";
+        ctx.fillText("QR load failed",W/2,y+90);
+        ctx.textAlign="left";
+        _drawFooter(ctx,W,logH,PAD,state.shop);
+        resolve(canvas.toDataURL("image/png",1.0));
+      };
+      qrImg.src=state.shop.qrUrl;
+      return;
+    }
+    _drawFooter(ctx,W,logH,PAD,state.shop);
+    resolve(canvas.toDataURL("image/png",1.0));
+  });
+}
+function _rr(ctx,x,y,w,h,r){
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);
+  ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);
+  ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);
+  ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);
+  ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
+}
+function _billRow(ctx,PAD,y,W,label,sub,val,labelColor,valColor,bold,bgColor){
+  if(bgColor){ctx.fillStyle=bgColor;ctx.fillRect(PAD,y,W-PAD*2,28);ctx.fill();}
+  ctx.font=(bold?"bold ":"")+"14px Arial,sans-serif";ctx.fillStyle=labelColor||"#1c1108";ctx.textAlign="left";
+  ctx.fillText(label,PAD+10,y+19);
+  if(sub){ctx.font="11px Arial,sans-serif";ctx.fillStyle="#8a9bb0";ctx.fillText(sub,PAD+10,y+30);}
+  ctx.textAlign="right";ctx.font="bold 14px Arial,sans-serif";ctx.fillStyle=valColor||"#1c1108";
+  ctx.fillText(val,W-PAD-10,y+19);ctx.textAlign="left";
+}
+function _drawFooter(ctx,W,logH,PAD,shop){
+  const fy=logH-28;
+  ctx.fillStyle="rgba(26,110,245,.08)";ctx.fillRect(0,fy-8,W,36);
+  ctx.font="11px Arial,sans-serif";ctx.fillStyle="#8a9bb0";ctx.textAlign="center";
+  ctx.fillText((shop.name||"Milk Delivery")+" • Generated by Milk Register App",W/2,fy+10);
+  ctx.textAlign="left";
+}
+
+async function shareImageVia(platform){
+  const cid=state.shareId;if(!cid)return;
+  toast("⏳ Image bana raha hai…");
+  const dataUrl=await generateBillImage(cid,state.shareAllDays);
+  if(platform==="download"){
+    const a=document.createElement("a");
+    a.href=dataUrl;a.download=`bill_${state.customers.find(x=>x.id===cid)?.name||cid}_${mkKey()}.png`;
+    a.click();toast("✅ Image download ho gaya!");
+  }else if(platform==="native"&&navigator.share){
+    const blob=await(await fetch(dataUrl)).blob();
+    const file=new File([blob],"milk_bill.png",{type:"image/png"});
+    try{await navigator.share({files:[file],title:"Milk Bill"});closeShare();}
+    catch(e){toast("Share cancelled");}
+  }else if(platform==="whatsapp"){
+    const blob=await(await fetch(dataUrl)).blob();
+    const file=new File([blob],"milk_bill.png",{type:"image/png"});
+    if(navigator.share){
+      try{await navigator.share({files:[file],title:"Milk Bill"});closeShare();}
+      catch{toast("WhatsApp share cancelled");}
+    }else{
+      const a=document.createElement("a");a.href=dataUrl;a.download="milk_bill.png";a.click();
+      toast("Image download karein phir WhatsApp pe bhejein");
+    }
+  }else{
+    const a=document.createElement("a");a.href=dataUrl;a.download="milk_bill.png";a.click();
+    toast("✅ Image downloaded!");
+  }
+}
+
+// ── PDF EXPORT ────────────────────────────────────────────────────────────
+function _pdfCustomerSection(doc,c,startY){
+  const days=daysIn(state.cy,state.cm);const mk=mkKey();
+  const PW=doc.internal.pageSize.getWidth();
+  const PAD=14;
+  let y=startY;
+
+  // ── HEADER ──
+  doc.setFillColor(13,27,42);
+  doc.roundedRect(PAD,y,PW-PAD*2,22,3,3,"F");
+  doc.setFontSize(13);doc.setFont(undefined,"bold");doc.setTextColor(255,255,255);
+  doc.text("🥛 "+(state.shop.name||"Milk Delivery"),PAD+6,y+9);
+  if(state.shop.contact){doc.setFontSize(9);doc.setFont(undefined,"normal");doc.setTextColor(200,220,255);doc.text("📞 "+state.shop.contact,PAD+6,y+17);}
+  doc.setFontSize(10);doc.setFont(undefined,"bold");doc.setTextColor(255,255,255);
+  doc.text(MONTHS[state.cm]+" "+state.cy,PW-PAD-6,y+9,{align:"right"});
+  y+=26;
+
+  // ── CUSTOMER NAME ──
+  doc.setFillColor(232,240,255);
+  doc.roundedRect(PAD,y,PW-PAD*2,12,2,2,"F");
+  doc.setFontSize(12);doc.setFont(undefined,"bold");doc.setTextColor(26,110,245);
+  doc.text(c.name,PAD+5,y+8.5);
+  y+=16;
+
+  // ── CALENDAR (each milk type) ──
+  (c.milkItems||[]).forEach(mi=>{
+    doc.setFontSize(9);doc.setFont(undefined,"bold");doc.setTextColor(13,27,42);
+    doc.text("📅 "+mi.milkName+" — ₹"+mi.rate+"/L",PAD,y+4);y+=8;
+    const cellW=Math.floor((PW-PAD*2)/7);const cellH=11;
+    const dows=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+    // Day headers
+    dows.forEach((d,i)=>{
+      doc.setFillColor(26,110,245);doc.rect(PAD+i*cellW,y,cellW,6,"F");
+      doc.setFontSize(6);doc.setFont(undefined,"bold");doc.setTextColor(255,255,255);
+      doc.text(d,PAD+i*cellW+cellW/2,y+4.5,{align:"center"});
+    });
+    y+=6;
+    const fd=firstDow(state.cy,state.cm);
+    let col=fd,row=0;
+    for(let d=1;d<=days;d++){
+      const q=getQ(c.id,mi.milkName,d);
+      const cx=PAD+col*cellW;const cy2=y+row*cellH;
+      if(q!==null&&q>0){doc.setFillColor(220,252,231);}
+      else if(q===0){doc.setFillColor(254,226,226);}
+      else{doc.setFillColor(248,250,255);}
+      doc.rect(cx,cy2,cellW,cellH,"F");
+      doc.setDrawColor(220,232,244);doc.rect(cx,cy2,cellW,cellH,"S");
+      doc.setFontSize(6);doc.setFont(undefined,"normal");doc.setTextColor(100,120,140);
+      doc.text(String(d),cx+cellW/2,cy2+4,{align:"center"});
+      if(q!==null&&q>0){
+        doc.setFontSize(7);doc.setFont(undefined,"bold");doc.setTextColor(22,163,74);
+        doc.text(fQ(q)+"L",cx+cellW/2,cy2+9,{align:"center"});
+      }else if(q===0){
+        doc.setFontSize(7);doc.setFont(undefined,"bold");doc.setTextColor(220,38,38);
+        doc.text("A",cx+cellW/2,cy2+9,{align:"center"});
+      }
+      col++;if(col===7){col=0;row++;}
+    }
+    const calRows=row+(col>0?1:0);
+    y+=calRows*cellH+5;
+  });
+
+  // ── MILK DETAILS TABLE ──
+  (c.milkItems||[]).forEach(mi=>{
+    const bd={};
+    for(let d=1;d<=days;d++){const q=getQ(c.id,mi.milkName,d);if(q!==null&&q>0){const k=fQ(q);bd[k]=(bd[k]||0)+1;}}
+    const rows=Object.entries(bd).map(([k,v])=>[k+" L × "+v+" days",(parseFloat(k)*v).toFixed(1)+" L","₹"+(parseFloat(k)*mi.rate*v).toFixed(2)]);
+    if(!rows.length)return;
+    doc.autoTable({
+      startY:y,
+      head:[[mi.milkName+" (₹"+mi.rate+"/L)","Litres","Amount"]],
+      body:rows,
+      theme:"grid",
+      styles:{fontSize:8,cellPadding:2},
+      headStyles:{fillColor:[245,158,11],textColor:255,fontStyle:"bold"},
+      columnStyles:{1:{halign:"center"},2:{halign:"right"}},
+      margin:{left:PAD,right:PAD}
+    });
+    y=doc.lastAutoTable.finalY+4;
+  });
+
+  // ── SUMMARY BOX ──
+  const{total,amt}=custTotalStats(c.id);
+  const carry=custCarryIn(c.id,mk);const paid=custPaidInMonth(c.id,mk);const bal=custBalance(c.id,mk);
+  const summaryRows=[["Total Milk",total.toFixed(1)+" L"],["Current Bill","₹"+amt.toFixed(2)]];
+  if(carry>0)summaryRows.push(["Prev Balance","₹"+carry.toFixed(2)],["Total","₹"+(amt+carry).toFixed(2)]);
+  if(paid>0)summaryRows.push(["Amount Paid","₹"+paid.toFixed(2)]);
+  summaryRows.push(["Balance","₹"+Math.max(0,bal).toFixed(2)]);
+  doc.autoTable({
+    startY:y,body:summaryRows,theme:"plain",
+    styles:{fontSize:10,fontStyle:"bold"},
+    headStyles:{fillColor:[26,110,245]},
+    columnStyles:{0:{cellWidth:80},1:{halign:"right",fontStyle:"bold"}},
+    didParseCell:(data)=>{
+      if(data.row.index===summaryRows.length-1){data.cell.styles.fillColor=[254,226,226];data.cell.styles.textColor=[220,38,38];}
+      if(data.column.index===0&&data.cell.raw==="Current Bill"){data.cell.styles.fillColor=[220,252,231];data.cell.styles.textColor=[22,163,74];}
+      if(data.column.index===0&&data.cell.raw==="Total"){data.cell.styles.fillColor=[232,240,255];data.cell.styles.textColor=[26,110,245];}
+    },
+    margin:{left:PAD,right:PAD}
+  });
+  return doc.lastAutoTable.finalY+12;
+}
+function generateCustomerPDF(cid){
+  const c=state.customers.find(x=>x.id===cid);if(!c)return;
+  if(!(c.milkItems||[]).length){toast("Koi milk item nahi hai");return;}
+  const{jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:"landscape"});
+  _pdfCustomerSection(doc,c,15);
+  doc.save(`${c.name}_${mkKey()}.pdf`);
+  toast("✅ PDF download ho gaya!");
+}
+function generateAllPDF(){
+  const fc=filteredCustomers().filter(c=>(c.milkItems||[]).length);
+  if(!fc.length){toast("Koi customer nahi hai");return;}
+  const{jsPDF}=window.jspdf;
+  const mk=mkKey();
+  const doc=new jsPDF({orientation:"landscape"});
+  const PW=doc.internal.pageSize.getWidth();const PAD=10;
+  // Page 1: Summary sheet
+  doc.setFillColor(13,27,42);doc.roundedRect(PAD,8,PW-PAD*2,18,3,3,"F");
+  doc.setFontSize(12);doc.setFont(undefined,"bold");doc.setTextColor(255,255,255);
+  doc.text("🥛 "+(state.shop.name||"Milk Delivery")+" — Monthly Summary",PAD+5,19);
+  doc.setFontSize(9);doc.setFont(undefined,"normal");
+  doc.text(`${MONTHS[state.cm]} ${state.cy}${state.shop.contact?" | "+state.shop.contact:""}`,PW-PAD-5,19,{align:"right"});
+  let sr=1;
+  const summaryRows=[];
+  fc.forEach(c=>{
+    (c.milkItems||[]).forEach((mi,mIdx)=>{
+      const s=milkItemStats(c.id,mi.milkName,mi.rate);
+      const carry=mIdx===0?custCarryIn(c.id,mk):0;
+      const paid=mIdx===0?custPaidInMonth(c.id,mk):0;
+      const bal=mIdx===0?custBalance(c.id,mk):0;
+      const{amt}=mIdx===0?custTotalStats(c.id):{amt:s.amt};
+      // Collect paid dates
+      const payHistory=(state.payments[c.id]||[]).filter(p=>p.monthKey===mk);
+      const paidDates=payHistory.map(p=>fmtDate(p.date)).join(", ")||"—";
+      summaryRows.push([
+        mIdx===0?sr:"",
+        mIdx===0?c.name:"",
+        mi.milkName,
+        s.total.toFixed(1)+" L",
+        mIdx===0&&carry>0?"₹"+carry.toFixed(2):"—",
+        "₹"+s.amt.toFixed(2),
+        mIdx===0?"₹"+amt.toFixed(2):"",
+        mIdx===0&&paid>0?"₹"+paid.toFixed(2):"—",
+        mIdx===0&&paid>0?paidDates:"—",
+        mIdx===0&&bal>0?"₹"+bal.toFixed(2):(mIdx===0?"✅":""),
+      ]);
+    });
+    sr++;
+  });
+  doc.autoTable({
+    startY:30,
+    head:[["Sr.","Customer","Milk Type","Total Milk","Prev Bal","Curr Amt","Total Amt","Paid","Paid Date","Balance"]],
+    body:summaryRows,
+    theme:"grid",
+    styles:{fontSize:7.5,cellPadding:2},
+    headStyles:{fillColor:[26,110,245],textColor:255,fontStyle:"bold",fontSize:8},
+    columnStyles:{
+      0:{cellWidth:10,halign:"center"},
+      3:{halign:"center"},4:{halign:"right"},5:{halign:"right"},
+      6:{halign:"right",fontStyle:"bold"},7:{halign:"right"},
+      9:{halign:"right",fontStyle:"bold"},
+    },
+    didDrawPage:(data)=>{
+      // Repeat header on every page
+      doc.setFillColor(13,27,42);doc.roundedRect(PAD,4,PW-PAD*2,12,2,2,"F");
+      doc.setFontSize(9);doc.setFont(undefined,"bold");doc.setTextColor(255,255,255);
+      doc.text((state.shop.name||"Milk Delivery")+" — "+MONTHS[state.cm]+" "+state.cy,PAD+4,12);
+      doc.text("Page "+doc.internal.getCurrentPageInfo().pageNumber,PW-PAD-4,12,{align:"right"});
+    },
+    margin:{left:PAD,right:PAD,top:20}
+  });
+  // Page 2+: Individual customer details
+  fc.forEach(c=>{
+    doc.addPage();
+    _pdfCustomerSection(doc,c,15);
+  });
+  doc.save(`Summary_${MONTHS[state.cm]}_${state.cy}.pdf`);
+  toast("✅ All PDF downloaded!");
+}
+
+// ── PAYMENT ───────────────────────────────────────────────────────────────
+function openPay(cid){
+  state.payingCid=cid;
+  const c=state.customers.find(x=>x.id===cid);
+  const mk=mkKey();
+  const carry=custCarryIn(cid,mk);
+  const {amt}=custTotalStats(cid);
+  const paid=custPaidInMonth(cid,mk);
+  const bal=custBalance(cid,mk);
+  document.getElementById("payTitle").textContent="💰 Payment — "+(c?.name||"");
+  document.getElementById("payAmt").value="";
+  document.getElementById("payDate").value=todayStr();
+  document.getElementById("payNote").value="";
+  let info=`Current Bill: ₹${amt.toFixed(2)}`;
+  if(carry>0)info+=`  |  Prev Balance: ₹${carry.toFixed(2)}`;
+  if(paid>0)info+=`  |  Already Paid: ₹${paid.toFixed(2)}`;
+  info+=`\nBalance Unpaid: ₹${Math.max(0,bal).toFixed(2)}`;
+  document.getElementById("payBalInfo").textContent=info;
+  document.getElementById("carryBtn").style.display=bal>0?"":"none";
+  document.getElementById("payOverlay").style.display="flex";
+}
+function closePay(){document.getElementById("payOverlay").style.display="none";state.payingCid=null;}
+
+function savePay(){
+  const cid=state.payingCid;if(!cid)return;
+  const amt=+document.getElementById("payAmt").value;
+  if(!amt||amt<=0){toast("❗ Amount daalna zaruri hai");return;}
+  const date=document.getElementById("payDate").value||todayStr();
+  const note=document.getElementById("payNote").value.trim();
+  const mk=mkKey();
+  if(!state.payments[cid])state.payments[cid]=[];
+  // Payment is saved against THIS month only — prev months untouched
+  state.payments[cid].push({amt,date,note,monthKey:mk});
+  save();toast("✅ Payment saved! ₹"+amt);closePay();render();
+}
+
+function delPayment(cid,idx){
+  if(!confirm("Delete this payment?"))return;
+  state.payments[cid].splice(idx,1);save();render();
+}
+
+// Carry balance to NEXT month (creates entry in next month's carry)
+// Also optionally CANCEL carry (remove from next month)
+function carryToNext(){
+  const cid=state.payingCid;if(!cid)return;
+  const mk=mkKey();const nmk=nextMkKey();
+  const bal=custBalance(cid,mk);
+  if(bal<=0){toast("Balance nahi hai carry karne ke liye");return;}
+  if(!state.carry[cid])state.carry[cid]={};
+  state.carry[cid][nmk]=(state.carry[cid][nmk]||0)+bal;
+  save();
+  toast(`✅ ₹${bal.toFixed(2)} next month (${MONTHS[state.cm===11?0:state.cm+1]}) mein add ho gaya!`);
+  closePay();render();
+}
+
+function cancelCarry(cid,targetMk){
+  // targetMk = the month that HAS the carry (either as carry-in or carry-to)
+  if(!confirm("Carry balance cancel karein? Payment option wapas aa jayega."))return;
+  if(state.carry[cid]&&state.carry[cid][targetMk]!==undefined){
+    delete state.carry[cid][targetMk];
+    if(!Object.keys(state.carry[cid]).length)delete state.carry[cid];
+  }
+  save();toast("✅ Carry cancel. Ab payment option available hai.");render();
+}
+
+// ── CUSTOMERS ─────────────────────────────────────────────────────────────
+function addCust(){
+  const name=document.getElementById("cf_name").value.trim();
+  if(!name){toast("❗ Name required");return;}
+  const groupId=document.getElementById("cf_group").value||null;
+  const milkItems=[];
+  document.querySelectorAll(".cf-milk-row").forEach(row=>{
+    const mn=row.querySelector(".cf-mname").value;
+    const rt=+row.querySelector(".cf-mrate").value||60;
+    const dq=+row.querySelector(".cf-mdqty").value||1;
+    if(mn)milkItems.push({milkName:mn,rate:rt,defaultQty:dq});
+  });
+  if(!milkItems.length){toast("❗ Ek milk type zaruri hai");return;}
+  state.customers.push({id:"c"+Date.now(),name,groupId:groupId||null,milkItems});
+  save();toast("✅ "+name+" added!");render();
+}
+function delCust(id){
+  if(!confirm("Remove this customer?"))return;
+  state.customers=state.customers.filter(c=>c.id!==id);save();toast("Removed");render();
+}
+function moveCust(id,dir){
+  const idx=state.customers.findIndex(c=>c.id===id);
+  if(idx<0)return;
+  const newIdx=idx+dir;
+  if(newIdx<0||newIdx>=state.customers.length)return;
+  const arr=state.customers;
+  [arr[idx],arr[newIdx]]=[arr[newIdx],arr[idx]];
+  save();render();
+}
+
+// ── GLOBAL ACCORDION (one open at a time per section) ─────────────────────
+const openAccordions={cust:null,monthly:null,bill:null,settings:null};
+function accordionOpen(section,id,openFn,closeAllFn){
+  if(openAccordions[section]===id){
+    // Same one clicked - close it
+    closeAllFn();
+    openAccordions[section]=null;
+  }else{
+    // Close previous
+    closeAllFn();
+    openAccordions[section]=id;
+    openFn(id);
+  }
+}
+
+// Customer accordion
+function toggleCustCard(id){
+  if(!state.expandedCustCards)state.expandedCustCards={};
+  const isOpen=!!state.expandedCustCards[id];
+  // Close all
+  Object.keys(state.expandedCustCards).forEach(k=>{
+    state.expandedCustCards[k]=false;
+    const d=document.getElementById("cmilk_"+k);
+    if(d)d.style.display="none";
+  });
+  if(!isOpen){
+    state.expandedCustCards[id]=true;
+    const d=document.getElementById("cmilk_"+id);
+    if(d)d.style.display="block";
+  }
+}
+
+// Settings accordion
+function toggleSettingsCard(id){
+  if(!state.settingsOpen)state.settingsOpen={};
+  const isOpen=!!state.settingsOpen[id];
+  // Close all
+  Object.keys(state.settingsOpen).forEach(k=>{state.settingsOpen[k]=false;});
+  state.settingsOpen[id]=!isOpen;
+  render();
+}
+
+// Monthly accordion
+function toggleMonthlyCust(id){
+  if(!state.expandedCusts)state.expandedCusts=new Set();
+  const isOpen=state.expandedCusts.has(id);
+  state.expandedCusts.clear();
+  if(!isOpen)state.expandedCusts.add(id);
+  render();
+}
+
+// Bill accordion
+function toggleBillExpand(id){
+  if(!state.expandedBills)state.expandedBills=new Set();
+  const isOpen=state.expandedBills.has(id);
+  state.expandedBills.clear();
+  if(!isOpen)state.expandedBills.add(id);
+  render();
+}
+
+// ── 3-DOT MENU ─────────────────────────────────────────────────────────────
+function toggleCustMenu(id){
+  const el=document.getElementById("cmenu_"+id);
+  if(!el)return;
+  const isHidden=el.style.display==="none"||!el.style.display;
+  if(!isHidden){el.style.display="none";return;}
+  // Find the button that was clicked
+  const btn=el.previousElementSibling||document.querySelector(`[onclick*="toggleCustMenu('${id}')"]`);
+  const wrap=el.closest(".cust-menu-wrap")||el.parentElement;
+  const r=wrap.getBoundingClientRect();
+  const menuH=130; // approx menu height
+  const spaceBelow=window.innerHeight-r.bottom;
+  const showAbove=spaceBelow<menuH+10;
+  el.style.display="block";
+  el.style.right=(window.innerWidth-r.right)+"px";
+  el.style.left="auto";
+  if(showAbove){
+    el.style.bottom=(window.innerHeight-r.top+4)+"px";
+    el.style.top="auto";
+  }else{
+    el.style.top=(r.bottom+4)+"px";
+    el.style.bottom="auto";
+  }
+}
+function closeCustMenus(exceptId){
+  document.querySelectorAll(".cust-menu-drop").forEach(el=>{
+    if(!exceptId||el.id!=="cmenu_"+exceptId)el.style.display="none";
+  });
+}
+document.addEventListener("click",e=>{
+  // Close all 3-dot menus
+  if(!e.target.closest(".cust-menu-wrap"))closeCustMenus();
+  // Close search dropdown
+  if(!e.target.closest(".s-drop")&&!e.target.closest(".search-box"))hideDrop();
+  // Collapse customer cards on outside tap
+  if(!e.target.closest("[data-cid]")&&!e.target.closest(".cust-menu-drop")){
+    if(state.expandedCustCards&&Object.values(state.expandedCustCards).some(v=>v)){
+      Object.keys(state.expandedCustCards).forEach(k=>{
+        state.expandedCustCards[k]=false;
+        const d=document.getElementById("cmilk_"+k);
+        if(d)d.style.display="none";
+      });
+    }
+  }
+  // Collapse monthly on outside tap
+  if(!e.target.closest(".card")&&state.expandedCusts&&state.expandedCusts.size>0&&state.tab==="monthly"){
+    state.expandedCusts.clear();
+    const sc=document.getElementById("scroll");
+    if(sc&&state.tab==="monthly")sc.innerHTML=renderMonthly();
+  }
+  // Collapse bill on outside tap
+  if(!e.target.closest(".card")&&state.expandedBills&&state.expandedBills.size>0&&state.tab==="bill"){
+    state.expandedBills.clear();render();
+  }
+  // Collapse settings on outside tap
+  if(!e.target.closest(".card")&&state.settingsOpen&&Object.values(state.settingsOpen||{}).some(v=>v)&&state.tab==="settings"){
+    state.settingsOpen={};render();
+  }
+});
+
+// ── EXPAND/COLLAPSE CUSTOMER CARD ──────────────────────────────────────────
+function toggleCustCard(id){
+  if(!state.expandedCustCards)state.expandedCustCards={};
+  state.expandedCustCards[id]=!state.expandedCustCards[id];
+  const milkDiv=document.getElementById("cmilk_"+id);
+  if(milkDiv)milkDiv.style.display=state.expandedCustCards[id]?"block":"none";
+}
+
+// ── DRAG & DROP REORDER ────────────────────────────────────────────────────
+let dragSrcId=null;
+function onCustDragStart(e,id){
+  dragSrcId=id;
+  e.currentTarget.classList.add("dragging");
+  e.dataTransfer.effectAllowed="move";
+}
+function onCustDragOver(e){
+  e.preventDefault();
+  e.dataTransfer.dropEffect="move";
+  e.currentTarget.classList.add("drag-over");
+}
+function onCustDragLeave(e){
+  e.currentTarget.classList.remove("drag-over");
+}
+function onCustDrop(e,targetId){
+  e.preventDefault();
+  e.currentTarget.classList.remove("drag-over");
+  if(!dragSrcId||dragSrcId===targetId)return;
+  const srcIdx=state.customers.findIndex(c=>c.id===dragSrcId);
+  const tgtIdx=state.customers.findIndex(c=>c.id===targetId);
+  if(srcIdx<0||tgtIdx<0)return;
+  const arr=state.customers;
+  const [removed]=arr.splice(srcIdx,1);
+  arr.splice(tgtIdx,0,removed);
+  dragSrcId=null;
+  save();render();
+}
+function onCustDragEnd(e){
+  e.currentTarget.classList.remove("dragging");
+  document.querySelectorAll(".drag-over").forEach(el=>el.classList.remove("drag-over"));
+  dragSrcId=null;
+}
+
+// ── TOUCH DRAG (mobile) ────────────────────────────────────────────────────
+let touchDragId=null,touchClone=null,touchStartY=0;
+function onCustTouchStart(e,id){
+  const longPressTimer=setTimeout(()=>{
+    touchDragId=id;
+    const el=e.currentTarget;
+    el.classList.add("dragging");
+    touchClone=el.cloneNode(true);
+    touchClone.style.cssText="position:fixed;left:10px;right:10px;opacity:.85;z-index:999;pointer-events:none;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.2);";
+    touchClone.style.top=el.getBoundingClientRect().top+"px";
+    document.body.appendChild(touchClone);
+    navigator.vibrate&&navigator.vibrate(40);
+  },400);
+  e.currentTarget._lpt=longPressTimer;
+  touchStartY=e.touches[0].clientY;
+}
+function onCustTouchMove(e){
+  clearTimeout(e.currentTarget._lpt);
+  if(!touchDragId)return;
+  e.preventDefault();
+  const t=e.touches[0];
+  if(touchClone)touchClone.style.top=(t.clientY-30)+"px";
+  // Find element under touch
+  const els=document.querySelectorAll("[data-cid]");
+  els.forEach(el=>{
+    const r=el.getBoundingClientRect();
+    if(t.clientY>=r.top&&t.clientY<=r.bottom&&el.dataset.cid!==touchDragId){
+      els.forEach(x=>x.classList.remove("drag-over"));
+      el.classList.add("drag-over");
+    }
+  });
+}
+function onCustTouchEnd(e){
+  clearTimeout(e.currentTarget._lpt);
+  if(!touchDragId){return;}
+  const overEl=document.querySelector(".drag-over");
+  if(overEl){
+    const targetId=overEl.dataset.cid;
+    const srcIdx=state.customers.findIndex(c=>c.id===touchDragId);
+    const tgtIdx=state.customers.findIndex(c=>c.id===targetId);
+    if(srcIdx>=0&&tgtIdx>=0&&srcIdx!==tgtIdx){
+      const [removed]=state.customers.splice(srcIdx,1);
+      state.customers.splice(tgtIdx,0,removed);
+      save();
+    }
+  }
+  document.querySelectorAll(".dragging,.drag-over").forEach(el=>{el.classList.remove("dragging","drag-over");});
+  if(touchClone){touchClone.remove();touchClone=null;}
+  touchDragId=null;
+  render();
+}
+function openEditCust(id){
+  const c=state.customers.find(x=>x.id===id);if(!c)return;
+  state.editingCustId=id;
+  const groupOpts=`<option value="">No Group</option>`+state.groups.map(g=>`<option value="${g.id}" ${c.groupId===g.id?"selected":""}>${g.name}</option>`).join("");
+  const milkOpts=state.milkTypes.map(t=>`<option value="${t.name}">${t.name}</option>`).join("");
+  const milkRows=(c.milkItems||[]).map(mi=>`
+    <div class="cf-milk-row" style="display:flex;gap:6px;align-items:flex-end;margin-bottom:8px;flex-wrap:wrap;">
+      <div class="fg" style="flex:2;margin:0"><label>Milk Type</label>
+        <select class="cf-mname">${state.milkTypes.map(t=>`<option value="${t.name}" ${t.name===mi.milkName?"selected":""}>${t.name}</option>`).join("")}</select></div>
+      <div class="fg" style="flex:1;margin:0"><label>Rate ₹/L</label>
+        <input class="cf-mrate" type="number" min="1" value="${mi.rate}"></div>
+      <div class="fg" style="flex:1;margin:0"><label>Default L</label>
+        <select class="cf-mdqty">${QTY_OPTS.map(o=>`<option value="${o.v}" ${o.v===mi.defaultQty?"selected":""}>${o.l}</option>`).join("")}</select></div>
+      <button class="btn br bsm bico" onclick="this.closest('.cf-milk-row').remove()">✕</button>
+    </div>`).join("");
+  document.getElementById("scroll").insertAdjacentHTML("beforeend",`
+    <div class="overlay" id="editCustOverlay" onclick="if(event.target===this)closeEditCust()">
+      <div class="sheet">
+        <div class="shandle"></div>
+        <div class="stitle">✏️ Edit Customer</div>
+        <div class="fg"><label>Customer Name</label><input id="ec_name" value="${c.name}"></div>
+        <div class="fg"><label>Group</label><select id="ec_group">${groupOpts}</select></div>
+        <div style="font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:6px">Milk Types</div>
+        <div id="ec_milk_rows">${milkRows}</div>
+        <button class="btn bgh bsm bw" style="margin-bottom:10px" onclick="addEcMilkRow()">+ Milk Type Add Karein</button>
+        <button class="btn bb bw" style="margin-bottom:8px" onclick="saveEditCust()">✅ Save Changes</button>
+        <button class="btn bgh bw" onclick="closeEditCust()">Cancel</button>
+      </div>
+    </div>`);
+}
+function addEcMilkRow(){
+  const container=document.getElementById("ec_milk_rows");if(!container)return;
+  const div=document.createElement("div");
+  div.className="cf-milk-row";
+  div.style="display:flex;gap:6px;align-items:flex-end;margin-bottom:8px;flex-wrap:wrap;";
+  div.innerHTML=`
+    <div class="fg" style="flex:2;margin:0"><label>Milk Type</label>
+      <select class="cf-mname">${state.milkTypes.map(t=>`<option value="${t.name}">${t.name}</option>`).join("")}</select></div>
+    <div class="fg" style="flex:1;margin:0"><label>Rate ₹/L</label>
+      <input class="cf-mrate" type="number" min="1" value="${state.milkTypes[0]?.rate||60}"></div>
+    <div class="fg" style="flex:1;margin:0"><label>Default L</label>
+      <select class="cf-mdqty">${QTY_OPTS.map(o=>`<option value="${o.v}">${o.l}</option>`).join("")}</select></div>
+    <button class="btn br bsm bico" onclick="this.closest('.cf-milk-row').remove()">✕</button>`;
+  container.appendChild(div);
+}
+function saveEditCust(){
+  const c=state.customers.find(x=>x.id===state.editingCustId);if(!c)return;
+  const name=document.getElementById("ec_name").value.trim();
+  if(!name){toast("❗ Name required");return;}
+  const groupId=document.getElementById("ec_group").value||null;
+  const milkItems=[];
+  document.querySelectorAll("#ec_milk_rows .cf-milk-row").forEach(row=>{
+    const mn=row.querySelector(".cf-mname").value;
+    const rt=+row.querySelector(".cf-mrate").value||60;
+    const dq=+row.querySelector(".cf-mdqty").value||1;
+    if(mn)milkItems.push({milkName:mn,rate:rt,defaultQty:dq});
+  });
+  if(!milkItems.length){toast("❗ Ek milk type zaruri hai");return;}
+  c.name=name;c.groupId=groupId||null;c.milkItems=milkItems;
+  save();toast("✅ "+name+" updated!");closeEditCust();render();
+}
+function closeEditCust(){
+  const el=document.getElementById("editCustOverlay");if(el)el.remove();
+}
+function addCfMilkRow(){
+  const container=document.getElementById("cf_milk_rows");if(!container)return;
+  const milkOpts=state.milkTypes.map(t=>`<option value="${t.name}">${t.name}</option>`).join("");
+  const div=document.createElement("div");
+  div.className="cf-milk-row";
+  div.style="display:flex;gap:6px;align-items:flex-end;margin-bottom:8px;flex-wrap:wrap;";
+  div.innerHTML=`
+    <div class="fg" style="flex:2;margin:0"><label>Milk Type</label>
+      <select class="cf-mname" onchange="updateRateFromType(this)">${milkOpts}</select></div>
+    <div class="fg" style="flex:1;margin:0"><label>Rate ₹/L</label>
+      <input class="cf-mrate" type="number" min="1" value="${state.milkTypes[0]?.rate||60}"></div>
+    <div class="fg" style="flex:1;margin:0"><label>Default L</label>
+      <select class="cf-mdqty">${QTY_OPTS.map(o=>`<option value="${o.v}">${o.l}</option>`).join("")}</select></div>
+    <button class="btn br bsm bico" style="flex-shrink:0" onclick="this.closest('.cf-milk-row').remove()">✕</button>`;
+  container.appendChild(div);
+}
+function updateRateFromType(sel){
+  const mt=state.milkTypes.find(t=>t.name===sel.value);
+  if(mt)sel.closest(".cf-milk-row").querySelector(".cf-mrate").value=mt.rate;
+}
+
+// ── MILK TYPES ────────────────────────────────────────────────────────────
+function addMilk(){
+  const v=document.getElementById("milk_inp").value.trim();
+  const r=+document.getElementById("milk_rate").value||60;
+  if(!v){toast("Name daalna zaruri hai");return;}
+  if(state.milkTypes.find(t=>t.name===v)){toast("Already exists");return;}
+  state.milkTypes.push({name:v,rate:r});save();
+  toast("✅ "+v+" added!");
+  document.getElementById("milk_inp").value="";document.getElementById("milk_rate").value="60";render();
+}
+function delMilk(name){state.milkTypes=state.milkTypes.filter(t=>t.name!==name);save();render();}
+function updateMilkRate(name,val){const mt=state.milkTypes.find(t=>t.name===name);if(mt){mt.rate=+val;save();}}
+function updateMilkBuyRate(name,val){const mt=state.milkTypes.find(t=>t.name===name);if(mt){mt.buyRate=+val;save();render();}}
+function editMilkType(oldName){
+  const mt=state.milkTypes.find(t=>t.name===oldName);if(!mt)return;
+  const newName=prompt("Milk type ka naya naam:",oldName);
+  if(!newName||!newName.trim())return;
+  const trimmed=newName.trim();
+  if(trimmed===oldName)return;
+  if(state.milkTypes.find(t=>t.name===trimmed)){toast("⚠️ Ye naam already exists");return;}
+  // Update all entries
+  const oldRate=mt.rate;
+  state.milkTypes=state.milkTypes.map(t=>t.name===oldName?{...t,name:trimmed}:t);
+  // Update customers milkItems
+  state.customers.forEach(c=>{
+    if(c.milkItems)c.milkItems.forEach(mi=>{if(mi.milkName===oldName)mi.milkName=trimmed;});
+  });
+  // Update entries keys
+  Object.keys(state.entries).forEach(mk=>{
+    const month=state.entries[mk];
+    Object.keys(month).forEach(cid=>{
+      if(month[cid][oldName]!==undefined){
+        month[cid][trimmed]=month[cid][oldName];
+        delete month[cid][oldName];
+      }
+    });
+  });
+  save();toast("✅ Milk type updated!");render();
+}
+function resetData(days){
+  const msg=days==="all"?"⚠️ SABB entry data delete ho jaayega! Confirm?":
+    `Last ${days} din ka entry data delete hoga. Confirm?`;
+  if(!confirm(msg))return;
+  if(days==="all"){
+    state.entries={};state.payments={};state.carry={};
+  }else{
+    const cutoff=new Date(today);cutoff.setDate(cutoff.getDate()-days);
+    // Remove entries older than cutoff
+    Object.keys(state.entries).forEach(mk=>{
+      const[y,m]=mk.split("-").map(Number);
+      const monthStart=new Date(y,m,1);
+      if(monthStart<cutoff){delete state.entries[mk];}
+      else{
+        // Partial month - remove individual days
+        const month=state.entries[mk];
+        Object.keys(month).forEach(cid=>{
+          Object.keys(month[cid]).forEach(milkName=>{
+            const days2=month[cid][milkName];
+            Object.keys(days2).forEach(d=>{
+              const entryDate=new Date(y,m,+d);
+              if(entryDate<cutoff)delete days2[d];
+            });
+          });
+        });
+      }
+    });
+    // Remove payments older than cutoff
+    Object.keys(state.payments).forEach(cid=>{
+      state.payments[cid]=(state.payments[cid]||[]).filter(p=>{
+        const pd=new Date(p.date);return pd>=cutoff;
+      });
+    });
+  }
+  save();toast("✅ Data reset ho gaya!");render();
+}
+
+// ── REPORTS TAB ────────────────────────────────────────────────────────────
+function renderReports(){
+  const mk=mkKey();const days=daysIn(state.cy,state.cm);
+  const fc=filteredCustomers();
+  // Check if any buy rates are set
+  const hasBuyRates=state.milkTypes.some(t=>t.buyRate>0);
+
+  // Monthly stats
+  let totalMilk=0,totalRevenue=0,totalPaid=0,totalBalance=0,totalCost=0,totalProfit=0;
+  const custStats=[];
+  fc.forEach(c=>{
+    let cMilk=0,cRev=0,cCost=0;
+    (c.milkItems||[]).forEach(mi=>{
+      const mt=state.milkTypes.find(t=>t.name===mi.milkName);
+      const buyRate=mt?.buyRate||0;
+      for(let d=1;d<=days;d++){const q=getQ(c.id,mi.milkName,d);if(q&&q>0){cMilk+=q;cRev+=q*mi.rate;cCost+=q*buyRate;}}
+    });
+    const paid=custPaidInMonth(c.id,mk);
+    const bal=custBalance(c.id,mk);
+    totalMilk+=cMilk;totalRevenue+=cRev;totalPaid+=paid;totalCost+=cCost;
+    if(bal>0)totalBalance+=bal;
+    if(cMilk>0)custStats.push({name:c.name,milk:cMilk,rev:cRev,cost:cCost,profit:cRev-cCost,paid,bal});
+  });
+  totalProfit=totalRevenue-totalCost;
+  custStats.sort((a,b)=>b.rev-a.rev);
+
+  // Per milk type profit
+  const milkProfit=state.milkTypes.map(mt=>{
+    let sold=0;
+    fc.forEach(c=>{
+      const mi=(c.milkItems||[]).find(x=>x.milkName===mt.name);
+      if(!mi)return;
+      for(let d=1;d<=days;d++){const q=getQ(c.id,mt.name,d);if(q&&q>0)sold+=q;}
+    });
+    const rev=sold*mt.rate;const cost=sold*(mt.buyRate||0);
+    return{name:mt.name,sold,rev,cost,profit:rev-cost,buyRate:mt.buyRate||0,sellRate:mt.rate};
+  }).filter(m=>m.sold>0);
+
+  // Weekly breakdown
+  const weekData=[];
+  for(let w=0;w<Math.ceil(days/7);w++){
+    const start=w*7+1;const end=Math.min(start+6,days);
+    let wMilk=0,wRev=0,wCost=0;
+    fc.forEach(c=>{
+      (c.milkItems||[]).forEach(mi=>{
+        const mt=state.milkTypes.find(t=>t.name===mi.milkName);
+        const buyRate=mt?.buyRate||0;
+        for(let d=start;d<=end;d++){const q=getQ(c.id,mi.milkName,d);if(q&&q>0){wMilk+=q;wRev+=q*mi.rate;wCost+=q*buyRate;}}
+      });
+    });
+    weekData.push({label:`W${w+1} (${start}-${end})`,milk:wMilk,rev:wRev,profit:wRev-wCost});
+  }
+
+  // Daily trend (last 10 days)
+  const entryDays=[];
+  for(let d=days;d>=1&&entryDays.length<10;d--){
+    let dMilk=0,dRev=0,dCost=0,hasData=false;
+    fc.forEach(c=>{
+      (c.milkItems||[]).forEach(mi=>{
+        const mt=state.milkTypes.find(t=>t.name===mi.milkName);
+        const buyRate=mt?.buyRate||0;
+        const q=getQ(c.id,mi.milkName,d);
+        if(q!==null){hasData=true;if(q>0){dMilk+=q;dRev+=q*mi.rate;dCost+=q*buyRate;}}
+      });
+    });
+    if(hasData)entryDays.unshift({d,milk:dMilk,rev:dRev,profit:dRev-dCost});
+  }
+
+  const maxRev=Math.max(...weekData.map(w=>w.rev),1);
+  const maxDRev=Math.max(...entryDays.map(d=>d.rev),1);
+  const maxCRev=Math.max(...custStats.map(c=>c.rev),1);
+
+  return`
+  <!-- Summary Cards -->
+  <div class="dgrid" style="margin-bottom:11px">
+    <div class="dbox"><div class="dic dib">🥛</div><div><div class="dval">${totalMilk.toFixed(1)}L</div><div class="dlbl">Total Milk</div></div></div>
+    <div class="dbox"><div class="dic dig">💰</div><div><div class="dval">₹${totalRevenue.toFixed(0)}</div><div class="dlbl">Total Revenue</div></div></div>
+    <div class="dbox"><div class="dic dig">✅</div><div><div class="dval">₹${totalPaid.toFixed(0)}</div><div class="dlbl">Collected</div></div></div>
+    <div class="dbox"><div class="dic dir">❌</div><div><div class="dval">₹${totalBalance.toFixed(0)}</div><div class="dlbl">Pending</div></div></div>
+  </div>
+
+  ${hasBuyRates?`
+  <!-- Profit/Loss Cards -->
+  <div class="dgrid" style="margin-bottom:11px">
+    <div class="dbox"><div class="dic" style="background:var(--red-s)">💸</div><div><div class="dval">₹${totalCost.toFixed(0)}</div><div class="dlbl">Total Cost</div></div></div>
+    <div class="dbox"><div class="dic" style="background:${totalProfit>=0?"var(--green-s)":"var(--red-s)"}">${totalProfit>=0?"📈":"📉"}</div><div><div class="dval" style="color:${totalProfit>=0?"var(--green)":"var(--red)"}">₹${Math.abs(totalProfit).toFixed(0)}</div><div class="dlbl">${totalProfit>=0?"Net Profit":"Net Loss"}</div></div></div>
+  </div>
+
+  <!-- Per Milk Type Profit -->
+  <div class="card" style="margin-bottom:11px">
+    <div class="ch"><span>🔹</span><h2>Milk-wise Profit Analysis</h2></div>
+    <div style="padding:14px">
+      ${milkProfit.length?milkProfit.map(m=>`
+        <div style="margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border)">
+          <div style="display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;color:var(--ink);margin-bottom:4px">
+            <span>🥛 ${m.name}</span>
+            <span style="color:${m.profit>=0?"var(--green)":"var(--red)"}">₹${m.profit.toFixed(0)} ${m.profit>=0?"Profit":"Loss"}</span>
+          </div>
+          <div style="display:flex;gap:12px;font-size:.7rem;color:var(--muted)">
+            <span>Sold: <b style="color:var(--ink)">${m.sold.toFixed(1)}L</b></span>
+            <span>Buy: <b>₹${m.buyRate}/L</b></span>
+            <span>Sell: <b>₹${m.sellRate}/L</b></span>
+            <span>Margin: <b style="color:${m.sellRate>m.buyRate?"var(--green)":"var(--red)"}">₹${(m.sellRate-m.buyRate).toFixed(0)}/L</b></span>
+          </div>
+          <div style="margin-top:6px;background:var(--cream);border-radius:5px;height:8px;overflow:hidden">
+            <div style="background:${m.profit>=0?"linear-gradient(90deg,#16a34a,#4ade80)":"linear-gradient(90deg,#dc2626,#f87171)"};height:100%;width:${Math.min(100,Math.round(Math.abs(m.profit)/Math.max(m.rev,1)*100))}%;border-radius:5px"></div>
+          </div>
+        </div>`).join(""):`<div style="color:var(--muted);font-size:.8rem">Delivery karein tab dikhega</div>`}
+    </div>
+  </div>`:`
+  <!-- Buy Rate not set hint -->
+  <div class="card" style="margin-bottom:11px;border:2px dashed var(--amber)">
+    <div class="cb" style="text-align:center;padding:16px">
+      <div style="font-size:1.4rem;margin-bottom:6px">💡</div>
+      <div style="font-weight:700;font-size:.84rem;color:var(--ink);margin-bottom:4px">Profit/Loss Analysis</div>
+      <div style="font-size:.74rem;color:var(--muted)">Settings → Milk Types mein "Buy Rate" fill karein - jitne mein aap milk khareedte ho. Tab yahan profit/loss dikhega.</div>
+    </div>
+  </div>`}
+
+  <!-- Weekly Bar Chart -->
+  <div class="card" style="margin-bottom:11px">
+    <div class="ch"><span>📊</span><h2>Weekly Revenue — ${MONTHS[state.cm]}</h2></div>
+    <div style="padding:14px">
+      ${weekData.map(w=>`
+        <div style="margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;font-size:.72rem;font-weight:600;color:var(--ink);margin-bottom:4px">
+            <span>${w.label}</span>
+            <span>₹${w.rev.toFixed(0)} · ${w.milk.toFixed(1)}L${hasBuyRates?` · <span style="color:${w.profit>=0?"var(--green)":"var(--red)"}">₹${w.profit.toFixed(0)} ${w.profit>=0?"P":"L"}</span>`:""}
+            </span>
+          </div>
+          <div style="background:var(--cream);border-radius:6px;height:14px;overflow:hidden">
+            <div style="background:linear-gradient(90deg,#1a6ef5,#5ba0ff);height:100%;border-radius:6px;width:${Math.round(w.rev/maxRev*100)}%;transition:width .4s"></div>
+          </div>
+        </div>`).join("")}
+    </div>
+  </div>
+
+  <!-- Daily Trend -->
+  <div class="card" style="margin-bottom:11px">
+    <div class="ch"><span>📈</span><h2>Daily Trend (Last 10 Days)</h2></div>
+    <div style="padding:14px;display:flex;align-items:flex-end;gap:4px;height:120px">
+      ${entryDays.map(d=>`
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+          <div style="font-size:.5rem;color:var(--muted);font-weight:700">₹${d.rev>999?(d.rev/1000).toFixed(1)+"k":d.rev.toFixed(0)}</div>
+          <div style="background:linear-gradient(to top,#1a6ef5,#5ba0ff);border-radius:4px 4px 0 0;width:100%;height:${Math.round(d.rev/maxDRev*70)+5}px"></div>
+          <div style="font-size:.52rem;color:var(--muted);font-weight:700">${d.d}</div>
+        </div>`).join("")||`<div style="color:var(--muted);font-size:.8rem;text-align:center;width:100%">Koi data nahi</div>`}
+    </div>
+  </div>
+
+  <!-- Customer Performance -->
+  <div class="card" style="margin-bottom:11px">
+    <div class="ch"><span>👥</span><h2>Customer-wise Revenue</h2></div>
+    <div style="padding:14px">
+      ${custStats.length?custStats.map((c,i)=>`
+        <div style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;font-size:.74rem;font-weight:600;margin-bottom:3px">
+            <span style="color:var(--ink)">${i+1}. ${c.name}</span>
+            <span style="color:var(--green)">₹${c.rev.toFixed(0)}${hasBuyRates?` · <span style="color:${c.profit>=0?"var(--green)":"var(--red)"}">P:₹${c.profit.toFixed(0)}</span>`:""}
+            </span>
+          </div>
+          <div style="background:var(--cream);border-radius:5px;height:10px;overflow:hidden">
+            <div style="background:linear-gradient(90deg,#16a34a,#4ade80);height:100%;border-radius:5px;width:${Math.round(c.rev/maxCRev*100)}%"></div>
+          </div>
+          <div style="font-size:.62rem;color:var(--muted);margin-top:2px">${c.milk.toFixed(1)}L · Paid: ₹${c.paid.toFixed(0)} · ${c.bal>0?`<span style="color:var(--red)">Bal: ₹${c.bal.toFixed(0)}</span>`:"✅ Paid"}</div>
+        </div>`).join(""):`<div style="color:var(--muted);font-size:.8rem">Koi data nahi</div>`}
+    </div>
+  </div>
+
+  <!-- Collection Summary -->
+  <div class="card" style="margin-bottom:11px">
+    <div class="ch"><span>💳</span><h2>Collection Summary</h2></div>
+    <div style="padding:14px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:.82rem">
+        <span style="color:var(--muted)">Total Revenue</span><span style="font-weight:700">₹${totalRevenue.toFixed(2)}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:.82rem">
+        <span style="color:var(--muted)">Collected</span><span style="font-weight:700;color:var(--green)">₹${totalPaid.toFixed(2)}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:.82rem">
+        <span style="color:var(--muted)">Pending</span><span style="font-weight:700;color:var(--red)">₹${totalBalance.toFixed(2)}</span>
+      </div>
+      ${totalRevenue>0?`
+      <div style="background:var(--cream);border-radius:8px;height:18px;overflow:hidden;margin-bottom:6px">
+        <div style="background:linear-gradient(90deg,#16a34a,#4ade80);height:100%;border-radius:8px;width:${Math.round(totalPaid/totalRevenue*100)}%"></div>
+      </div>
+      <div style="text-align:center;font-size:.72rem;font-weight:700;color:var(--green)">Collection Rate: ${Math.round(totalPaid/totalRevenue*100)}%</div>`:""}
+    </div>
+  </div>`;
+}
+
+// ── SETTINGS ──────────────────────────────────────────────────────────────
+function compressImage(file,maxDim,quality){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=e=>{
+      const img=new Image();
+      img.onload=()=>{
+        let w=img.width,h=img.height;
+        if(w>h){if(w>maxDim){h=Math.round(h*maxDim/w);w=maxDim;}}
+        else{if(h>maxDim){w=Math.round(w*maxDim/h);h=maxDim;}}
+        const c=document.createElement("canvas");c.width=w;c.height=h;
+        const ctx=c.getContext("2d");
+        ctx.fillStyle="#ffffff";ctx.fillRect(0,0,w,h);
+        ctx.drawImage(img,0,0,w,h);
+        resolve(c.toDataURL("image/jpeg",quality));
+      };
+      img.onerror=reject;
+      img.src=e.target.result;
+    };
+    reader.onerror=reject;
+    reader.readAsDataURL(file);
+  });
+}
+function saveShop(){
+  state.shop.name=(document.getElementById("shop_name")?.value||"").trim();
+  state.shop.contact=(document.getElementById("shop_contact")?.value||"").trim();
+  const qrFile=document.getElementById("qr_file")?.files[0];
+  if(qrFile){
+    compressImage(qrFile,500,0.7).then(dataUrl=>{
+      state.shop.qrUrl=dataUrl;save();
+      toast("✅ Settings saved! ("+Math.round(dataUrl.length/1024)+" KB)");
+      document.getElementById("hdrShopName").textContent=state.shop.name||"Milk Delivery";render();
+    }).catch(()=>{
+      toast("⚠️ QR image load nahi hua, try again");
+      save();document.getElementById("hdrShopName").textContent=state.shop.name||"Milk Delivery";
+    });
+  }else{
+    save();toast("✅ Settings saved!");
+    document.getElementById("hdrShopName").textContent=state.shop.name||"Milk Delivery";
+  }
+}
+function removeQR(){state.shop.qrUrl="";save();render();}
+function copyShopId(){
+  if(navigator.clipboard)navigator.clipboard.writeText(currentUid).then(()=>toast("✅ Copied!"));
+  else toast(currentUid);
+}
+function addHelper(){
+  const hUid=(document.getElementById("helper_id")?.value||"").trim();
+  if(!hUid){toast("⚠️ Helper ID daalein");return;}
+  if(hUid===currentUid){toast("⚠️ Ye to aapka apna ID hai");return;}
+  if(!state.deliveryUids)state.deliveryUids=[];
+  if(state.deliveryUids.includes(hUid)){toast("⚠️ Already added hai");return;}
+  state.deliveryUids.push(hUid);save();
+  toast("✅ Helper add ho gaya! Unhe 'Check Again' karne ko kahein.");
+  render();
+}
+function removeHelper(hUid){
+  if(!confirm("Ye helper hatana hai?"))return;
+  state.deliveryUids=(state.deliveryUids||[]).filter(u=>u!==hUid);save();render();
+}
+async function linkAsHelper(){
+  const ownerUid=(document.getElementById("link_owner_id")?.value||"").trim();
+  if(!ownerUid){toast("⚠️ Owner ka Shop ID daalein");return;}
+  if(ownerUid===currentUid){toast("⚠️ Apna hi ID daal diya - Owner ka Shop ID daalein");return;}
+  if(!confirm("Link karne ke baad ye account sirf Delivery Entry ke liye chalega aur Owner ka data dikhega. Continue?"))return;
+  try{
+    await fbWaitReady();
+    await window._fb.setDoc(currentUid,{linkedOwnerUid:ownerUid,updatedAt:Date.now()});
+    toast("✅ Linked! Apna Helper ID Owner ko bhejein.");
+    location.reload();
+  }catch(e){console.error(e);toast("❌ Error: "+(e?.message||""));}
+}
+
+// ── ENTRY ─────────────────────────────────────────────────────────────────
+function setEntryDay(v){state.entryDay=+v;loadTmp();renderEntryRows();}
+function qbClick(key,val){
+  const sk=key.replace(/[^a-z0-9]/gi,"_");
+  if(state.tmpAbsent&&state.tmpAbsent[key]){state.tmpAbsent[key]=false;renderEntryRows();return;}
+  state.tmpE[key]=val;
+  const inp=document.getElementById("ci_"+sk);if(inp)inp.value=val;
+}
+function ciChange(key,v){
+  state.tmpE[key]=+v;
+  if(state.tmpAbsent)state.tmpAbsent[key]=false;
+  const sk=key.replace(/[^a-z0-9]/gi,"_");
+  const sel=document.getElementById("qs_"+sk);
+  if(sel){
+    const match=[...sel.options].find(o=>+o.value===+v);
+    sel.value=match?match.value:sel.value;
+  }
+}
+function toggleAbsent(key){
+  if(!state.tmpAbsent)state.tmpAbsent={};
+  state.tmpAbsent[key]=!state.tmpAbsent[key];
+  if(state.tmpAbsent[key])state.tmpE[key]=0;
+  renderEntryRows();
+}
+function loadTmp(){
+  const t={};const ab={};const sc={};
+  state.customers.forEach(c=>{
+    (c.milkItems||[]).forEach(mi=>{
+      const key=c.id+"__"+mi.milkName;
+      const q=getQ(c.id,mi.milkName,state.entryDay);
+      if(q===0){
+        t[key]=0;ab[key]=true;
+        sc[c.id+"_"+state.entryDay]="absent";
+      }else if(q!==null){
+        t[key]=q;ab[key]=false;
+        // Mark as saved since data already exists
+        if(!sc[c.id+"_"+state.entryDay])sc[c.id+"_"+state.entryDay]=true;
+      }else{
+        t[key]=mi.defaultQty;ab[key]=false;
+      }
+    });
+  });
+  state.tmpE=t;state.tmpAbsent=ab;state.savedCusts=sc;
+}
+function saveDayAll(){
+  state.customers.forEach(c=>{
+    (c.milkItems||[]).forEach(mi=>{
+      const key=c.id+"__"+mi.milkName;
+      const isAbsent=state.tmpAbsent&&state.tmpAbsent[key];
+      const val=isAbsent?0:(state.tmpE[key]!==undefined?+state.tmpE[key]:mi.defaultQty);
+      setQ(c.id,mi.milkName,state.entryDay,val);
+    });
+  });
+  save();toast("✅ Day "+state.entryDay+" saved!");
+  renderEntryRows();
+}
+function saveCust(cid){
+  const c=state.customers.find(x=>x.id===cid);if(!c)return;
+  (c.milkItems||[]).forEach(mi=>{
+    const key=cid+"__"+mi.milkName;
+    const isAbsent=state.tmpAbsent&&state.tmpAbsent[key];
+    const val=isAbsent?0:(state.tmpE[key]!==undefined?+state.tmpE[key]:mi.defaultQty);
+    setQ(cid,mi.milkName,state.entryDay,val);
+  });
+  if(!state.savedCusts)state.savedCusts={};
+  state.savedCusts[cid+"_"+state.entryDay]=true;
+  save();toast("✅ "+c.name+" saved!");
+  renderEntryRows();
+}
+function editCust(cid){
+  if(!state.savedCusts)state.savedCusts={};
+  delete state.savedCusts[cid+"_"+state.entryDay];
+  const c=state.customers.find(x=>x.id===cid);
+  if(c)(c.milkItems||[]).forEach(mi=>{
+    const key=cid+"__"+mi.milkName;
+    if(state.tmpAbsent)state.tmpAbsent[key]=false;
+    // Clear saved entry so monthly doesn't show it
+    setQ(cid,mi.milkName,state.entryDay,null);
+    state.tmpE[key]=mi.defaultQty;
+  });
+  save();renderEntryRows();
+}
+function generateTodayPDF(){
+  const fc=filteredCustomers().filter(c=>(c.milkItems||[]).length);
+  if(!fc.length){toast("Koi customer nahi");return;}
+  const{jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:"landscape"});
+  const PW=doc.internal.pageSize.getWidth();
+  const PAD=14;
+  const d=state.entryDay;
+  const dn=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date(state.cy,state.cm,d).getDay()];
+  // Header
+  doc.setFillColor(13,27,42);doc.roundedRect(PAD,10,PW-PAD*2,18,3,3,"F");
+  doc.setFontSize(12);doc.setFont(undefined,"bold");doc.setTextColor(255,255,255);
+  doc.text((state.shop.name||"Milk Delivery")+" — Today's Entry",PAD+6,21);
+  doc.setFontSize(9);doc.setFont(undefined,"normal");
+  doc.text(`Day ${d} ${dn}, ${MONTHS[state.cm]} ${state.cy}`,PW-PAD-6,21,{align:"right"});
+  // Table
+  const rows=[];
+  fc.forEach((c,i)=>{
+    (c.milkItems||[]).forEach(mi=>{
+      const q=getQ(c.id,mi.milkName,d);
+      rows.push([i+1,c.name,mi.milkName,q===0?"Absent":q!==null?fQ(q)+" L":"—",q!==null&&q>0?"₹"+(q*mi.rate).toFixed(2):"—"]);
+    });
+  });
+  doc.autoTable({
+    startY:32,
+    head:[["Sr.","Customer","Milk Type","Qty","Amount"]],
+    body:rows,
+    theme:"grid",
+    styles:{fontSize:9,cellPadding:2.5},
+    headStyles:{fillColor:[26,110,245],textColor:255,fontStyle:"bold"},
+    columnStyles:{0:{cellWidth:12,halign:"center"},3:{halign:"center"},4:{halign:"right"}},
+    margin:{left:PAD,right:PAD}
+  });
+  doc.save(`Today_${d}_${MONTHS[state.cm]}_${state.cy}.pdf`);
+  toast("✅ Today PDF downloaded!");
+}
+function isCustSaved(cid){
+  const v=state.savedCusts&&state.savedCusts[cid+"_"+state.entryDay];
+  return v===true;
+}
+function isCustAbsent(cid){
+  const c=state.customers.find(x=>x.id===cid);if(!c)return false;
+  return state.savedCusts&&state.savedCusts[cid+"_"+state.entryDay]==="absent";
+}
+function toggleAllAbsent(cid){
+  const c=state.customers.find(x=>x.id===cid);if(!c)return;
+  if(!state.tmpAbsent)state.tmpAbsent={};
+  if(!state.savedCusts)state.savedCusts={};
+  const isAbsNow=isCustAbsent(cid);
+  if(!isAbsNow){
+    // Mark absent - save 0 to entries immediately
+    (c.milkItems||[]).forEach(mi=>{
+      const key=cid+"__"+mi.milkName;
+      state.tmpAbsent[key]=true;
+      setQ(cid,mi.milkName,state.entryDay,0);
+    });
+    state.savedCusts[cid+"_"+state.entryDay]="absent";
+    save();
+    toast("🚫 "+c.name+" absent marked");
+  }else{
+    // Undo - move back to pending WITHOUT auto-saving entries
+    (c.milkItems||[]).forEach(mi=>{
+      const key=cid+"__"+mi.milkName;
+      state.tmpAbsent[key]=false;
+      // Restore tmpE to defaultQty but DON'T write to entries yet
+      state.tmpE[key]=mi.defaultQty||0;
+    });
+    delete state.savedCusts[cid+"_"+state.entryDay];
+    toast("↩️ "+c.name+" wapas pending mein - Save karein");
+  }
+  renderEntryRows();
+}
+function setTab(t){
+  if(isHelper&&!["entry","monthly"].includes(t))return;
+  state.tab=t;helperShowAccount=false;render();
+}
+function hideBanner(){state.bannerHidden=true;lsSet("mk6_banner",true);render();}
+
+function render(){
+  document.getElementById("mlabel").textContent=MONTHS[state.cm].slice(0,3)+" "+state.cy;
+  document.getElementById("hdrShopName").textContent=state.shop.name||"Milk Delivery";
+  document.querySelector(".search-wrap").style.display=isHelper&&helperShowAccount?"none":"";
+  renderNav();
+  if(isHelper)document.getElementById("groupBar").innerHTML="";
+  else renderGroupBar();
+  const scroll=document.getElementById("scroll");
+  if(isHelper){
+    if(helperPending){scroll.innerHTML=renderHelperPending();afterRender();return;}
+    if(helperShowAccount){scroll.innerHTML=renderHelperAccount();afterRender();return;}
+  }
+  const t=state.tab;
+  if(t==="home")scroll.innerHTML=renderHome();
+  else if(t==="customers")scroll.innerHTML=renderCustomers();
+  else if(t==="entry"){scroll.innerHTML=renderEntry();loadTmp();renderEntryRows();}
+  else if(t==="monthly")scroll.innerHTML=renderMonthly();
+  else if(t==="bill")scroll.innerHTML=renderBill();
+  else if(t==="reports")scroll.innerHTML=renderReports();
+  else if(t==="settings")scroll.innerHTML=renderSettings();
+  afterRender();
+}
+function renderNav(){
+  if(isHelper){
+    const tabs=[
+      {id:"entry",ic:"✏️",lb:"Entry"},
+      {id:"monthly",ic:"📅",lb:"Monthly"},
+    ];
+    document.getElementById("bnav").innerHTML=
+      tabs.map(t=>`<button class="nb ${state.tab===t.id&&!helperShowAccount?"on":""}" onclick="setTab('${t.id}')">
+        <span class="nb-ic">${t.ic}</span><span class="nb-lb">${t.lb}</span>
+      </button>`).join("")+
+      `<button class="nb ${helperShowAccount?"on":""}" onclick="helperShowAccount=true;render()">
+        <span class="nb-ic">👤</span><span class="nb-lb">Account</span>
+      </button>`;
+    return;
+  }
+  document.getElementById("bnav").innerHTML=TABS.map(t=>
+    `<button class="nb ${state.tab===t.id?"on":""}" onclick="setTab('${t.id}')">
+      <span class="nb-ic">${t.ic}</span><span class="nb-lb">${t.lb}</span>
+    </button>`).join("");
+}
+function renderHelperPending(){
+  return`<div class="card"><div class="cb" style="text-align:center;padding:28px 15px">
+    <div style="font-size:2.4rem;margin-bottom:8px">⏳</div>
+    <div style="font-weight:800;margin-bottom:8px;font-family:'Syne',sans-serif">Owner approval pending</div>
+    <div style="font-size:.78rem;color:var(--muted);margin-bottom:14px;line-height:1.6">Apna Helper ID Shop Owner ko bhejein. Unhe Settings → Delivery Helpers mein ye ID add karni hogi:</div>
+    <div style="background:var(--cream);border:1.5px solid var(--border);border-radius:10px;padding:10px;font-family:monospace;font-size:.76rem;word-break:break-all;margin-bottom:12px">${currentUid}</div>
+    <button class="btn bb bw" style="margin-bottom:8px" onclick="copyHelperId()">📋 Copy Helper ID</button>
+    <button class="btn bg bw" style="margin-bottom:8px" onclick="retryHelperLink()">🔄 Check Again</button>
+    <button class="btn br bw" onclick="logout()">🚪 Logout</button>
+  </div></div>`;
+}
+function renderHelperAccount(){
+  return`<div class="card"><div class="ch"><span>🚚</span><h2>Delivery Helper Account</h2></div>
+    <div class="cb">
+      <div style="font-size:.78rem;color:var(--muted);margin-bottom:6px">Logged in as User ID: <b style="color:var(--ink)">${currentEmail}</b></div>
+      <div style="font-size:.74rem;color:var(--muted);margin-bottom:14px">Linked Shop ID:<br><span style="font-family:monospace;font-size:.68rem;word-break:break-all">${dataUid}</span></div>
+      <button class="btn br bw" style="margin-bottom:8px" onclick="logout()">🚪 Logout</button>
+      <button class="btn bgh bw" onclick="unlinkHelper()">🔓 Unlink from Shop</button>
+    </div></div>`;
+}
+function copyHelperId(){
+  if(navigator.clipboard)navigator.clipboard.writeText(currentUid).then(()=>toast("✅ Copied!"));
+  else toast(currentUid);
+}
+async function retryHelperLink(){
+  toast("🔄 Checking...");
+  try{
+    await fbWaitReady();
+    const mySnap=await window._fb.getDoc(currentUid);
+    if(mySnap.exists()&&mySnap.data().linkedOwnerUid){
+      const ownerUid=mySnap.data().linkedOwnerUid;
+      // Check if owner has approved (added this helper to deliveryUids)
+      const ownerSnap=await window._fb.getDoc(ownerUid);
+      if(ownerSnap.exists()){
+        const ownerData=ownerSnap.data();
+        if((ownerData.deliveryUids||[]).includes(currentUid)){
+          // Approved! Switch to helper mode
+          isHelper=true;dataUid=ownerUid;helperPending=false;
+          toast("✅ Approved! Loading...");
+          await initApp();
+          return;
+        }
+      }
+    }
+    toast("⏳ Abhi tak approve nahi hua - Owner se confirm karein");
+  }catch(e){
+    console.error(e);
+    toast("❌ Check failed - Internet check karein");
+  }
+}
+async function unlinkHelper(){
+  if(!confirm("Unlink karna hai? Phir se link karne ke liye Owner ka Shop ID dobara chahiye hoga."))return;
+  try{
+    await fbWaitReady();
+    await window._fb.setDoc(currentUid,{linkedOwnerUid:null,updatedAt:Date.now()});
+  }catch(e){console.error(e);}
+  location.reload();
+}
+function afterRender(){
+  if(state.tab==="customers"){
+    const c=document.getElementById("cf_milk_rows");
+    if(c&&c.children.length===0)addCfMilkRow();
+  }
+}
+
+// ── HOME ─────────────────────────────────────────────────────────────────
+function renderHome(){
+  const thisMon=state.cy===today.getFullYear()&&state.cm===today.getMonth();
+  const mk=mkKey();
+  const fc=filteredCustomers();
+  let todayL=0,mTotal=0,mBill=0,mDue=0;
+  fc.forEach(c=>{
+    (c.milkItems||[]).forEach(mi=>{const q=getQ(c.id,mi.milkName,thisMon?today.getDate():1);if(q!==null)todayL+=q;});
+    const{total,amt}=custTotalStats(c.id);mTotal+=total;mBill+=amt;
+    const bal=custBalance(c.id,mk);if(bal>0)mDue+=bal;
+  });
+  const banner=state.bannerHidden?"":`<div class="install-banner">
+    <span class="install-ic">📲</span>
+    <div class="install-txt"><b>Phone pe install karein</b><span>Browser menu → "Add to Home Screen"</span></div>
+    <button class="install-close" onclick="hideBanner()">✕</button>
+  </div>`;
+  const rows=!fc.length?`<div class="empty"><span class="empty-ic">👤</span><p class="empty-tx">No customers in this group</p></div>`
+  :fc.map(c=>{
+    const{total,amt}=custTotalStats(c.id);
+    const bal=custBalance(c.id,mk);const st=custPayStatus(c.id,mk);
+    const carry=custCarryIn(c.id,mk);
+    const sb=st==="paid"?`<span class="pay-badge pb-paid">✅ Paid</span>`:st==="partial"?`<span class="pay-badge pb-partial">⚡ Partial</span>`:amt>0?`<span class="pay-badge pb-unpaid">❌ Unpaid</span>`:"";
+    const milkNames=(c.milkItems||[]).map(mi=>mi.milkName).join(", ");
+    let todayQ=(c.milkItems||[]).map(mi=>{const q=getQ(c.id,mi.milkName,thisMon?today.getDate():null);return q!==null?`${fQ(q)}L`:""}).filter(Boolean).join(", ")||"—";
+    return`<div class="crow">
+      <div class="cav">${c.name[0].toUpperCase()}</div>
+      <div class="cinf">
+        <div class="cname">${c.name} ${sb}</div>
+        <div class="cmeta">Today:${todayQ} · ${total.toFixed(1)}L · ₹${amt.toFixed(0)}${carry>0?` · <span style="color:var(--purple)">+₹${carry.toFixed(0)} carry</span>`:""}</div>
+      </div>
+      <div class="cust-menu-wrap">
+        <button class="cust-menu-btn" onclick="toggleCustMenu('h_${c.id}')">⋮</button>
+        <div class="cust-menu-drop" id="cmenu_h_${c.id}" style="display:none">
+          <div class="cust-menu-item" onclick="openShare('${c.id}');closeCustMenus()">📤 Share Bill</div>
+          <div class="cust-menu-item" onclick="generateCustomerPDF('${c.id}');closeCustMenus()">📄 PDF</div>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+  return`${banner}
+  <div class="dgrid">
+    <div class="dbox"><div class="dic dib">👥</div><div><div class="dval">${fc.length}</div><div class="dlbl">Customers</div></div></div>
+    <div class="dbox"><div class="dic dia">🥛</div><div><div class="dval">${fQ(todayL)}L</div><div class="dlbl">Aaj Delivery</div></div></div>
+    <div class="dbox"><div class="dic dib">📦</div><div><div class="dval">${mTotal.toFixed(1)}L</div><div class="dlbl">Month Total</div></div></div>
+    <div class="dbox"><div class="dic dir">💸</div><div><div class="dval">₹${mDue.toFixed(0)}</div><div class="dlbl">Total Unpaid</div></div></div>
+  </div>
+  <div class="card"><div class="ch"><span>📋</span><h2>Overview</h2></div>${rows}</div>`;
+}
+
+// ── CUSTOMERS ─────────────────────────────────────────────────────────────
+function renderCustomers(){
+  const groupOpts=`<option value="">No Group</option>`+state.groups.map(g=>`<option value="${g.id}">${g.name}</option>`).join("");
+  const fc=filteredCustomers();
+  const rows=!fc.length?`<div class="empty"><span class="empty-ic">🤷</span><p class="empty-tx">No customers</p></div>`
+  :fc.map((c,idx)=>{
+    const grp=state.groups.find(g=>g.id===c.groupId);
+    const milkRows=(c.milkItems||[]).map(mi=>`<div class="cm-row"><div class="cm-dot"></div><div class="cm-name">${mi.milkName}</div><div class="cm-rate">₹${mi.rate}/L</div><div class="cm-qty">Default: ${fQ(mi.defaultQty)}L</div></div>`).join("");
+    const isExpanded=!!(state.expandedCustCards&&state.expandedCustCards[c.id]);
+    return`<div style="border-bottom:1px solid var(--border)"
+        draggable="true" data-cid="${c.id}"
+        ondragstart="onCustDragStart(event,'${c.id}')"
+        ondragover="onCustDragOver(event)"
+        ondragleave="onCustDragLeave(event)"
+        ondrop="onCustDrop(event,'${c.id}')"
+        ondragend="onCustDragEnd(event)"
+        ontouchstart="onCustTouchStart(event,'${c.id}')"
+        ontouchmove="onCustTouchMove(event)"
+        ontouchend="onCustTouchEnd(event)">
+      <div class="crow" style="border-bottom:none;cursor:grab">
+        <div class="cav" onclick="toggleCustCard('${c.id}')">${c.name[0].toUpperCase()}</div>
+        <div class="cinf" onclick="toggleCustCard('${c.id}')" style="cursor:pointer">
+          <div class="cname">${c.name}${grp?`<span class="ctag">${grp.name}</span>`:""}</div>
+          <div class="cmeta">${(c.milkItems||[]).length} milk type(s)</div>
+        </div>
+        <div class="cust-menu-wrap">
+          <button class="cust-menu-btn" onclick="toggleCustMenu('${c.id}')">⋮</button>
+          <div class="cust-menu-drop" id="cmenu_${c.id}" style="display:none">
+            <div class="cust-menu-item" onclick="openEditCust('${c.id}');closeCustMenus()">✏️ Edit</div>
+            <div class="cust-menu-item" onclick="openShare('${c.id}');closeCustMenus()">📤 Share Bill</div>
+            <div class="cust-menu-item del" onclick="delCust('${c.id}')">✕ Delete</div>
+          </div>
+        </div>
+      </div>
+      <div id="cmilk_${c.id}" style="display:${isExpanded?"block":"none"};border-top:1px solid var(--border)">${milkRows}</div>
+    </div>`;
+  }).join("");
+  return`<div class="card">
+    <div onclick="toggleSettingsCard('addCust')" style="display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;${state.settingsOpen?.addCust?"border-bottom:1.5px solid var(--border)":""}">
+      <div style="width:40px;height:40px;border-radius:12px;background:var(--blue-s);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0">➕</div>
+      <div style="flex:1;font-weight:700;font-size:.88rem;color:var(--ink)">Add Customer</div>
+      <button class="btn bgh bsm" onclick="event.stopPropagation();openGroupModal('manage')">⚙️ Groups</button>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;transition:transform .25s;transform:rotate(${state.settingsOpen?.addCust?180:0}deg)"><path d="M4 6l4 4 4-4" stroke="#8a9bb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    ${state.settingsOpen?.addCust?`<div class="cb">
+      <div class="fg"><label>Customer Name</label><input id="cf_name" type="text" placeholder="e.g. Ramesh Sharma"></div>
+      <div class="fg"><label>Group</label><select id="cf_group">${groupOpts}</select></div>
+      <div style="font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:6px">Milk Types</div>
+      <div id="cf_milk_rows"></div>
+      <button class="btn bgh bsm bw" style="margin-bottom:10px" onclick="addCfMilkRow()">+ Milk Type Add Karein</button>
+      <button class="btn bb bw" onclick="addCust()">+ Add Customer</button>
+    </div>`:""}
+  </div>
+  </div>
+  <div class="card"><div class="ch"><span>👥</span><h2>Customers <span class="bdg">${fc.length}</span></h2></div>${rows}</div>`;
+}
+
+// ── ENTRY ─────────────────────────────────────────────────────────────────
+function renderEntry(){
+  const isToday=state.cy===today.getFullYear()&&state.cm===today.getMonth()&&state.entryDay===today.getDate();
+  return`<div class="card" id="entryCard">
+    <div class="daybar">
+      <label>Day</label>
+      <button class="darr" onclick="entryDayPrev()">◀</button>
+      <input class="dinp" id="dayInp" type="number" min="1" max="${daysIn(state.cy,state.cm)}" value="${state.entryDay}" oninput="setEntryDay(this.value)">
+      <button class="darr" onclick="entryDayNext()">▶</button>
+      <button class="darr" style="font-size:.62rem;padding:5px 7px;${isToday?"background:var(--blue);color:#fff;border-color:var(--blue)":""}" onclick="jumpToToday()">Today</button>
+      <div style="margin-left:auto;display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+        <button class="btn bpu bsm" onclick="generateTodayPDF()" title="Today ka PDF" style="font-size:.65rem;padding:5px 10px">📄 Today PDF</button>
+        ${isToday?`<button class="btn bg bsm" onclick="saveDayAll()" style="font-size:.65rem;padding:5px 10px">💾 Save All</button>`:""}
+      </div>
+    </div>
+    <div id="entryRows"></div>
+  </div>`;
+}
+function jumpToToday(){
+  state.cy=today.getFullYear();state.cm=today.getMonth();state.entryDay=today.getDate();
+  document.getElementById("mlabel").textContent=MONTHS[state.cm].slice(0,3)+" "+state.cy;
+  loadTmp();renderEntryRows();
+  const i=document.getElementById("dayInp");if(i)i.value=state.entryDay;
+}
+function entryDayPrev(){
+  if(state.entryDay>1){state.entryDay--;if(!state.savedCusts)state.savedCusts={};Object.keys(state.savedCusts).forEach(k=>{if(k.endsWith("_"+state.entryDay))delete state.savedCusts[k];});loadTmp();renderEntryRows();const i=document.getElementById("dayInp");if(i)i.value=state.entryDay;}
+}
+function entryDayNext(){
+  const max=daysIn(state.cy,state.cm);
+  if(state.entryDay<max){state.entryDay++;if(!state.savedCusts)state.savedCusts={};loadTmp();renderEntryRows();const i=document.getElementById("dayInp");if(i)i.value=state.entryDay;}
+}
+function renderEntryRows(){
+  const el=document.getElementById("entryRows");if(!el)return;
+  const fc=filteredCustomers().filter(c=>(c.milkItems||[]).length);
+  if(!fc.length){el.innerHTML=`<div class="empty"><span class="empty-ic">👥</span><p class="empty-tx">No customers</p></div>`;return;}
+
+  const pending=[],completed=[],absent=[];
+  fc.forEach(c=>{
+    if(isCustAbsent(c.id))absent.push(c);
+    else if(isCustSaved(c.id))completed.push(c);
+    else pending.push(c);
+  });
+
+  function custCard(c,mode){
+    const saved=mode==="completed";
+    const isAbs=mode==="absent";
+    let milkRows="";
+    c.milkItems.forEach(mi=>{
+      const key=c.id+"__"+mi.milkName;
+      const sk=key.replace(/[^a-z0-9]/gi,"_");
+      const isAbsent=!!(state.tmpAbsent&&state.tmpAbsent[key]);
+      const cur=state.tmpE[key]??mi.defaultQty;
+      if(saved){
+        const q=getQ(c.id,mi.milkName,state.entryDay)??cur;
+        milkRows+=`<div class="erow" style="background:#f7fffe">
+          <div class="ename">${mi.milkName}<span class="etag">₹${mi.rate}/L</span></div>
+          <span style="flex:1;font-weight:700;color:var(--blue);font-size:.82rem">${fQ(q)} L</span>
+          <span style="font-size:.74rem;color:var(--green);font-weight:700">₹${(q*mi.rate).toFixed(2)}</span>
+        </div>`;
+      }else if(isAbs){
+        milkRows+=`<div class="erow" style="background:#fff5f5">
+          <div class="ename">${mi.milkName}<span class="etag">₹${mi.rate}/L</span></div>
+          <span style="font-size:.68rem;color:var(--red);font-weight:800;background:var(--red-s);padding:3px 7px;border-radius:6px">Not Delivered</span>
+        </div>`;
+      }else{
+        const selOpts=QTY_OPTS.map(o=>`<option value="${o.v}" ${!isAbsent&&+cur===o.v?"selected":""}>${o.l} L</option>`).join("");
+        milkRows+=`<div class="erow">
+          <div class="ename">${mi.milkName}<span class="etag">₹${mi.rate}/L</span></div>
+          <select class="qsel" id="qs_${sk}" onchange="qbClick('${key}',+this.value)">${selOpts}</select>
+          <input class="cinput" id="ci_${sk}" type="number" step="0.25" min="0" max="10" value="${isAbsent?0:cur}" ${isAbsent?"disabled style='opacity:.4'":""} oninput="ciChange('${key}',this.value)">
+        </div>`;
+      }
+    });
+    const av=c.name[0].toUpperCase();
+    const isToday2=state.cy===today.getFullYear()&&state.cm===today.getMonth()&&state.entryDay===today.getDate();
+    const isFuture=(new Date(state.cy,state.cm,state.entryDay))>(new Date(today.getFullYear(),today.getMonth(),today.getDate()));
+    let rightBtns="";
+    if(saved){
+      rightBtns=`<div style="display:flex;flex-direction:column;gap:3px;align-items:stretch;flex-shrink:0">
+        <button style="background:var(--blue-s);border:none;border-radius:7px;padding:5px 10px;font-size:.65rem;font-weight:700;color:var(--blue);font-family:'Outfit',sans-serif;cursor:pointer" onclick="editCust('${c.id}')">✏️ Edit</button>
+        <span style="background:var(--green-s);color:var(--green);font-size:.62rem;font-weight:800;padding:4px 8px;border-radius:7px;text-align:center">✅ Done</span>
+      </div>`;
+    }else if(isAbs){
+      rightBtns=`<div style="display:flex;flex-direction:column;gap:3px;align-items:stretch;flex-shrink:0">
+        <span style="background:var(--red-s);color:var(--red);font-size:.62rem;font-weight:800;padding:5px 8px;border-radius:7px;text-align:center">🚫 Absent</span>
+        <button style="background:#f1f5f9;border:none;border-radius:7px;padding:5px 10px;font-size:.65rem;font-weight:700;color:var(--muted);font-family:'Outfit',sans-serif;cursor:pointer" onclick="toggleAllAbsent('${c.id}')">↩️ Undo</button>
+      </div>`;
+    }else{
+      rightBtns=`<div style="display:flex;flex-direction:column;gap:3px;align-items:stretch;flex-shrink:0">
+        <button style="background:var(--red-s);border:none;border-radius:7px;padding:5px 10px;font-size:.65rem;font-weight:700;color:var(--red);font-family:'Outfit',sans-serif;cursor:pointer" onclick="toggleAllAbsent('${c.id}')">🚫 Absent</button>
+        ${!isFuture?`<button style="background:var(--green);border:none;border-radius:7px;padding:5px 10px;font-size:.65rem;font-weight:700;color:#fff;font-family:'Outfit',sans-serif;cursor:pointer" onclick="saveCust('${c.id}')">💾 Save</button>`:""}
+      </div>`;
+    }
+    const hdrBg=saved?"background:#f0fdf4":isAbs?"background:#fff5f5":"";
+    return`<div class="card" data-entrycid="${c.id}" style="margin-bottom:8px;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1.5px solid var(--border);${hdrBg}">
+        <div class="cav" style="flex-shrink:0">${av}</div>
+        <div style="font-weight:700;font-size:.84rem;color:var(--ink);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.name}</div>
+        ${rightBtns}
+      </div>
+      ${milkRows}
+    </div>`;
+  }
+
+  let html="";
+  if(pending.length){
+    html+=`<div style="font-size:.6rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:8px 4px 4px">⏳ Pending Entry (${pending.length})</div>`;
+    html+=pending.map(c=>custCard(c,"pending")).join("");
+  }
+  if(completed.length){
+    html+=`<div style="font-size:.6rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:8px 4px 4px">✅ Completed (${completed.length})</div>`;
+    html+=completed.map(c=>custCard(c,"completed")).join("");
+  }
+  if(absent.length){
+    html+=`<div style="font-size:.6rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:8px 4px 4px">🚫 Absent (${absent.length})</div>`;
+    html+=absent.map(c=>custCard(c,"absent")).join("");
+  }
+  el.innerHTML=html;
+}
+// ── MONTHLY ───────────────────────────────────────────────────────────────
+if(!state.expandedCusts)state.expandedCusts=new Set();
+if(!state.quickFilter)state.quickFilter='all';
+
+function toggleCalendar(cid){
+  const isOpen=state.expandedCusts.has(cid);
+  state.expandedCusts.clear();
+  if(!isOpen)state.expandedCusts.add(cid);
+  document.getElementById("scroll").innerHTML=renderMonthly();
+}
+
+function setQuickFilter(f){state.quickFilter=f;document.getElementById("scroll").innerHTML=renderMonthly();}
+
+function buildCalendarHtml(cid){
+  const cust=state.customers.find(c=>c.id===cid);
+  const days=daysIn(state.cy,state.cm),fd=firstDow(state.cy,state.cm);
+  const mk=mkKey();const carry=custCarryIn(cid,mk);
+  let cells="";
+  for(let i=0;i<fd;i++)cells+=`<div class="calcell emp"></div>`;
+  for(let d=1;d<=days;d++){
+    let dt=0,has=false,isAbsent=false;
+    (cust?.milkItems||[]).forEach(mi=>{
+      const q=getQ(cid,mi.milkName,d);
+      if(q!==null){has=true;if(q===0)isAbsent=true;else dt+=q;}
+    });
+    const isT=today.getFullYear()===state.cy&&today.getMonth()===state.cm&&today.getDate()===d;
+    let cls="qc0",lbl="—";
+    if(isAbsent){cls="qca";lbl="A";}
+    else if(has){lbl=fQ(dt);cls=dt===0?"qc0":([.5,1.5,2.5].includes(dt)?"qch":([1,2,3].includes(dt)?"qcf":"qcc"));}
+    cells+=`<div class="calcell ${isT?"tc":""}" onclick="state.entryDay=${d};state.tab='entry';render()">
+      <span class="cdn ${isT?"tn":""}">${d}</span><span class="qchip ${cls}">${lbl}</span>
+    </div>`;
+  }
+  return`<div class="cal">
+    <div class="caldows">${DAYS7.map(d=>`<div class="caldow">${d}</div>`).join("")}</div>
+    <div class="calgrid">${cells}</div>
+  </div>
+  <div style="display:flex;gap:8px;padding:7px 11px;background:var(--cream);border-top:1px solid var(--border);flex-wrap:wrap;align-items:center">
+    <span style="font-size:.58rem;display:flex;align-items:center;gap:3px"><span class="qchip qcf">1</span>Milk</span>
+    <span style="font-size:.58rem;display:flex;align-items:center;gap:3px"><span class="qchip qch">½</span>Half</span>
+    <span style="font-size:.58rem;display:flex;align-items:center;gap:3px"><span class="qchip qca">A</span>Absent</span>
+    <span style="font-size:.58rem;display:flex;align-items:center;gap:3px"><span class="qchip qcc">✦</span>Custom</span>
+    <span style="font-size:.56rem;color:var(--muted);margin-left:auto">Tap day = edit</span>
+  </div>
+  ${carry>0?`<div style="padding:8px 15px;background:var(--purple-s);border-top:1px solid #ddd6fe;display:flex;justify-content:space-between;align-items:center">
+    <span style="font-size:.76rem;color:var(--purple);font-weight:700">➕ Prev Carry: ₹${carry.toFixed(2)}</span>
+    <button class="btn br bsm" onclick="cancelCarry('${cid}','${mk}')">Cancel</button>
+  </div>`:""}`;
+}
+
+function renderMonthly(){
+  const fc=filteredCustomers();
+  if(!fc.length)return`<div class="empty"><span class="empty-ic">📅</span><p class="empty-tx">No customers</p></div>`;
+  const mk=mkKey();
+
+  // ── Quick Status Filter Bar ──
+  const allCount=fc.length;
+  const paidCount=fc.filter(c=>custPayStatus(c.id,mk)==="paid").length;
+  const unpaidCount=fc.filter(c=>custPayStatus(c.id,mk)==="unpaid").length;
+  const partialCount=fc.filter(c=>custPayStatus(c.id,mk)==="partial").length;
+  const carryCount=fc.filter(c=>custCarryIn(c.id,mk)>0).length;
+  const totalDue=fc.reduce((s,c)=>{const b=custBalance(c.id,mk);return s+(b>0?b:0);},0);
+
+  const qfBar=`<div style="background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden;">
+    <div style="padding:10px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+      <span style="font-family:Syne,sans-serif;font-size:.85rem;font-weight:700;color:var(--ink)">📊 Quick Status</span>
+      <span style="font-size:.7rem;color:var(--red);font-weight:700">Total Unpaid: ₹${totalDue.toFixed(0)}</span>
+    </div>
+    <div style="display:flex;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none;">
+      ${[
+        {f:"all",  ic:"👥", lbl:"All",     cnt:allCount,    col:"var(--blue)"},
+        {f:"paid", ic:"✅", lbl:"Paid",    cnt:paidCount,   col:"var(--green)"},
+        {f:"unpaid",ic:"❌",lbl:"Unpaid",  cnt:unpaidCount, col:"var(--red)"},
+        {f:"partial",ic:"⚡",lbl:"Partial",cnt:partialCount,col:"var(--amber)"},
+        {f:"carry",ic:"➡️", lbl:"Carry",   cnt:carryCount,  col:"var(--purple)"},
+      ].map(x=>`<button onclick="setQuickFilter('${x.f}')" style="flex:1;min-width:62px;display:flex;flex-direction:column;align-items:center;padding:9px 4px;border:none;cursor:pointer;background:${state.quickFilter===x.f?x.col+"22":"transparent"};border-bottom:2.5px solid ${state.quickFilter===x.f?x.col:"transparent"};transition:all .15s;">
+        <span style="font-size:1rem">${x.ic}</span>
+        <span style="font-size:.72rem;font-weight:800;color:${x.col}">${x.cnt}</span>
+        <span style="font-size:.52rem;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase">${x.lbl}</span>
+      </button>`).join("")}
+    </div>
+  </div>`;
+
+  // ── Filter customers by quick filter ──
+  let displayList=fc;
+  if(state.quickFilter==="paid")displayList=fc.filter(c=>custPayStatus(c.id,mk)==="paid");
+  else if(state.quickFilter==="unpaid")displayList=fc.filter(c=>custPayStatus(c.id,mk)==="unpaid");
+  else if(state.quickFilter==="partial")displayList=fc.filter(c=>custPayStatus(c.id,mk)==="partial");
+  else if(state.quickFilter==="carry")displayList=fc.filter(c=>custCarryIn(c.id,mk)>0);
+
+  if(!displayList.length){
+    return qfBar+`<div class="empty"><span class="empty-ic">🎉</span><p class="empty-tx">Is filter mein koi customer nahi</p></div>`;
+  }
+
+  // ── Customer cards (headers back to back, calendar collapses) ──
+  const custCards=displayList.map(c=>{
+    const{total,amt}=custTotalStats(c.id);
+    const carry=custCarryIn(c.id,mk);const bal=custBalance(c.id,mk);
+    const st=custPayStatus(c.id,mk);
+    const nmk=nextMkKey();
+    const carriedToNext=(state.carry[c.id]?.[nmk]||0)>0;
+    const isExpanded=state.expandedCusts.has(c.id);
+    const milkNames=(c.milkItems||[]).map(mi=>mi.milkName).join(" · ");
+
+    // status badge
+    const stBadge=st==="paid"
+      ?`<span style="font-size:.6rem;background:var(--green-s);color:var(--green);padding:2px 7px;border-radius:6px;font-weight:800">✅ Paid</span>`
+      :st==="partial"
+      ?`<span style="font-size:.6rem;background:var(--amber-s);color:var(--amber);padding:2px 7px;border-radius:6px;font-weight:800">⚡ Partial</span>`
+      :amt>0||carry>0
+      ?`<span style="font-size:.6rem;background:var(--red-s);color:var(--red);padding:2px 7px;border-radius:6px;font-weight:800">❌ Unpaid</span>`
+      :"";
+    const carryBadge=carry>0?`<span style="font-size:.6rem;background:var(--purple-s);color:var(--purple);padding:2px 7px;border-radius:6px;font-weight:800">➡️ +₹${carry.toFixed(0)}</span>`:"";
+    const cToNextBadge=carriedToNext?`<span style="font-size:.6rem;background:var(--teal-s);color:var(--teal);padding:2px 7px;border-radius:6px;font-weight:800">↪️ Carried</span>`:"";
+
+    return`<div class="card" data-moncid="${c.id}" style="margin-bottom:8px;">
+      <div style="display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;user-select:none;background:${isExpanded?"var(--blue-s)":"var(--card)"};" onclick="toggleCalendar('${c.id}')">
+        <div style="width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#1a6ef5,#5ba0ff);color:#fff;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${c.name[0].toUpperCase()}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:700;font-size:.88rem;color:var(--ink);display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+            ${c.name}${stBadge}${carryBadge}${cToNextBadge}
+          </div>
+          <div style="font-size:.65rem;color:var(--muted);margin-top:2px;">
+            ${milkNames} · ${total.toFixed(1)}L · ₹${amt.toFixed(0)}
+            ${bal>0?` · <span style="color:var(--red);font-weight:700">Bal ₹${bal.toFixed(0)}</span>`:`<span style="color:var(--green);font-weight:700"> · ✅</span>`}
+          </div>
+        </div>
+        <div onclick="event.stopPropagation()" class="cust-menu-wrap">
+          <button class="cust-menu-btn" onclick="toggleCustMenu('m_${c.id}')">⋮</button>
+          <div class="cust-menu-drop" id="cmenu_m_${c.id}" style="display:none">
+            <div class="cust-menu-item" onclick="openShare('${c.id}');closeCustMenus()">📤 Share Bill</div>
+            <div class="cust-menu-item" onclick="generateCustomerPDF('${c.id}');closeCustMenus()">📄 PDF</div>
+          </div>
+        </div>
+      </div>
+      <!-- Stats strip (always visible) -->
+      <div class="statstrip">
+        <div class="ss"><span class="ssv">${total.toFixed(1)}L</span><span class="ssl">Milk</span></div>
+        <div class="ss"><span class="ssv">₹${amt.toFixed(0)}</span><span class="ssl">Bill</span></div>
+        <div class="ss"><span class="ssv" style="color:${carry>0?"#c084fc":"#fff"}">${carry>0?"₹"+carry.toFixed(0):"—"}</span><span class="ssl">Carry</span></div>
+        <div class="ss"><span class="ssv" style="color:${bal<=0?"#86efac":"#fca5a5"}">₹${Math.max(0,bal).toFixed(0)}</span><span class="ssl">Balance</span></div>
+      </div>
+      <!-- Calendar (only if expanded) -->
+      ${isExpanded?buildCalendarHtml(c.id):""}
+    </div>`;
+  }).join("");
+
+  return qfBar+custCards;
+}
+
+// ── BILL ──────────────────────────────────────────────────────────────────
+if(!state.expandedBills)state.expandedBills=new Set();
+function renderBill(){
+  const fc=filteredCustomers();
+  if(!fc.length)return`<div class="empty"><span class="empty-ic">💸</span><p class="empty-tx">No customers</p></div>`;
+  const days=daysIn(state.cy,state.cm);const mk=mkKey();const nmk=nextMkKey();
+  return`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;gap:8px">
+    <span style="font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">${MONTHS[state.cm]} ${state.cy} — Bill Summary</span>
+    <button class="btn bpu bsm" onclick="generateAllPDF()">📄 All PDF</button>
+  </div>`+
+  fc.map(c=>{
+    const{total,amt}=custTotalStats(c.id);
+    const carry=custCarryIn(c.id,mk);const paid=custPaidInMonth(c.id,mk);const bal=custBalance(c.id,mk);
+    const st=custPayStatus(c.id,mk);
+    const sb=st==="paid"?`<span class="pay-badge pb-paid">✅ Paid</span>`:st==="partial"?`<span class="pay-badge pb-partial">⚡ Partial</span>`:amt>0||carry>0?`<span class="pay-badge pb-unpaid">❌ Unpaid</span>`:"";
+    // Has this month's balance been carried to next month?
+    const carriedToNext=(state.carry[c.id]?.[nmk]||0)>0;
+    const expanded=state.expandedBills.has(c.id);
+    let milkRows="";
+    (c.milkItems||[]).forEach(mi=>{
+      const s=milkItemStats(c.id,mi.milkName,mi.rate);
+      const bd={};
+      for(let d=1;d<=days;d++){const q=getQ(c.id,mi.milkName,d);if(q!==null&&q>0){const k=fQ(q)+"L";bd[k]=(bd[k]||0)+1;}}
+      milkRows+=`<div class="bill-sec-hd">🔹 ${mi.milkName} — ₹${mi.rate}/L</div>`;
+      milkRows+=Object.entries(bd).map(([k,v])=>`<div class="billrow"><span class="bl">${k} × ${v} days</span><span class="bv">${(parseFloat(k)*v).toFixed(1)} L</span></div>`).join("");
+      milkRows+=`<div class="billrow"><span class="bl">Subtotal</span><span class="bv">${s.total.toFixed(1)} L = ₹${s.amt.toFixed(2)}</span></div>`;
+    });
+    // Payment history for this month
+    const payHistory=(state.payments[c.id]||[]).filter(p=>p.monthKey===mk);
+    const payRows=payHistory.length?payHistory.map((p,idx)=>`<div class="pay-row">
+      <span class="pay-date">📅 ${fmtDate(p.date)}</span>
+      <span class="pay-amt">₹${p.amt.toFixed(2)}</span>
+      <span class="pay-note">${p.note||"Cash"}</span>
+      <button class="pay-del" onclick="delPayment('${c.id}',${state.payments[c.id].indexOf(p)})">🗑</button>
+    </div>`).join(""):`<div style="padding:7px 15px;font-size:.74rem;color:var(--muted)">Koi payment nahi</div>`;
+
+    // Action buttons: amount + 3-dot menu (helper gets read-only view)
+    const billMenuId=`bmenu_${c.id}`;
+    const actionBtns=carriedToNext
+      ?`<div onclick="event.stopPropagation()" style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">
+          <div class="billamt" style="color:var(--purple)">₹${(state.carry[c.id]?.[nmk]||0).toFixed(2)}</div>
+          <span class="pay-badge pb-carry" style="font-size:.68rem">➡️ Carry to ${MONTHS[state.cm===11?0:state.cm+1]}</span>
+          ${!isHelper?`<button class="btn br bsm" onclick="cancelCarry('${c.id}','${nmk}')" style="margin-top:2px;font-weight:800">❌ Cancel Carry</button>`:""}
+        </div>`
+      :`<div onclick="event.stopPropagation()" style="display:flex;align-items:center;gap:6px">
+          <div class="billamt">₹${amt.toFixed(2)}</div>
+          ${!isHelper?`<div class="cust-menu-wrap">
+            <button class="cust-menu-btn" onclick="toggleCustMenu('${c.id}_b')">⋮</button>
+            <div class="cust-menu-drop" id="cmenu_${c.id}_b" style="display:none">
+              <div class="cust-menu-item" onclick="openPay('${c.id}');closeCustMenus()">💳 Pay</div>
+              <div class="cust-menu-item" onclick="openShare('${c.id}');closeCustMenus()">📤 Share Bill</div>
+              <div class="cust-menu-item" onclick="generateCustomerPDF('${c.id}');closeCustMenus()">📄 PDF</div>
+            </div>
+          </div>`:""}
+        </div>`;
+
+    return`<div class="card" id="billcard_${c.id}">
+      <div class="billhd" onclick="toggleBillExpand('${c.id}')" style="cursor:pointer">
+        <div><div class="billname">${c.name}</div><div style="margin-top:4px">${sb}</div></div>
+        ${actionBtns}
+      </div>
+      ${expanded?`
+      ${milkRows}
+      <div class="billrow tot"><span>Current Bill</span><span>₹${amt.toFixed(2)}</span></div>
+      ${carry>0?`<div class="billrow carry" style="flex-direction:column;align-items:stretch;gap:6px">
+        <div style="display:flex;justify-content:space-between"><span>➕ Prev Balance (Carry)</span><span>₹${carry.toFixed(2)}</span></div>
+        ${!isHelper?`<button class="btn br bw" style="font-weight:800" onclick="cancelCarry('${c.id}','${mk}')">❌ Cancel Carry Forward</button>`:""}
+      </div>`:""}
+      ${paid>0?`<div class="billrow paid-row"><span class="bl">✅ Amount Paid</span><span class="bv" style="color:var(--green)">₹${paid.toFixed(2)}</span></div>`:""}
+      <div class="billrow bal ${bal<=0?"paid":""}"><span>💸 Balance Unpaid</span><span>₹${Math.max(0,bal).toFixed(2)}</span></div>
+      ${carriedToNext?`<div class="billrow" style="background:var(--purple-s);color:var(--purple)">
+        <span>➡️ Carried to ${MONTHS[state.cm===11?0:state.cm+1]}</span>
+        <span>₹${(state.carry[c.id]?.[nmk]||0).toFixed(2)}</span>
+      </div>`:""}
+      <div class="bill-sec-hd">💳 Payment History</div>
+      ${payRows}`:""}
+    </div>`;
+  }).join("");
+}
+
+// ── SETTINGS ──────────────────────────────────────────────────────────────
+function renderSettings(){
+  if(!state.settingsOpen)state.settingsOpen={};
+  function sCard(id,icon,title,badge,content){
+    const open=!!state.settingsOpen[id];
+    return`<div class="card" style="margin-bottom:8px;overflow:hidden">
+      <div onclick="toggleSettingsCard('${id}')" style="display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;${open?"border-bottom:1.5px solid var(--border)":""}">
+        <div style="width:40px;height:40px;border-radius:12px;background:var(--blue-s);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0">${icon}</div>
+        <div style="flex:1">
+          <div style="font-weight:700;font-size:.88rem;color:var(--ink)">${title}${badge?` <span class="bdg">${badge}</span>`:""}</div>
+        </div>
+        <div style="font-size:.75rem;color:var(--muted);transition:transform .25s;transform:rotate(${open?180:0}deg);flex-shrink:0">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      ${open?`<div style="padding:14px 16px">${content}</div>`:""}
+    </div>`;
+  }
+
+  const milkRows=!state.milkTypes.length
+    ?`<div class="empty"><span class="empty-ic">🥛</span><p class="empty-tx">No milk types</p></div>`
+    :state.milkTypes.map(t=>{const sk=t.name.replace(/[^a-z0-9]/gi,'_');return`<div class="milk-rate-row" style="flex-wrap:wrap;gap:6px;padding:10px 15px">
+        <div class="mrname" style="flex:0 0 100%;font-weight:700">${t.name}</div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:100%">
+          <span style="font-size:.68rem;color:var(--muted)">Sell ₹</span>
+          <input class="mrinp" type="number" min="1" value="${t.rate}" onchange="updateMilkRate('${t.name}',this.value)" placeholder="Sell rate">
+          <span style="font-size:.68rem;color:var(--muted)">/L &nbsp; Buy ₹</span>
+          <input class="mrinp" type="number" min="0" value="${t.buyRate||0}" onchange="updateMilkBuyRate('${t.name}',this.value)" placeholder="Buy rate" style="border-color:${t.buyRate?"var(--green)":"var(--border)"}">
+          <span style="font-size:.68rem;color:var(--muted)">/L</span>
+          ${t.buyRate?`<span style="font-size:.68rem;font-weight:700;color:${t.rate>t.buyRate?"var(--green)":"var(--red)"}">Profit: ₹${(t.rate-t.buyRate).toFixed(0)}/L</span>`:""}
+          <div class="cust-menu-wrap" style="margin-left:auto">
+            <button class="cust-menu-btn" onclick="toggleCustMenu('milk_${sk}')">⋮</button>
+            <div class="cust-menu-drop" id="cmenu_milk_${sk}" style="display:none">
+              <div class="cust-menu-item" onclick="editMilkType('${t.name}');closeCustMenus()">✏️ Edit Name</div>
+              <div class="cust-menu-item del" onclick="delMilk('${t.name}');closeCustMenus()">✕ Delete</div>
+            </div>
+          </div>
+        </div>
+      </div>`;}).join("");
+
+  const shopContent=`
+    <div class="fg"><label>Shop / Dairy Name</label><input id="shop_name" value="${state.shop.name||""}" placeholder="e.g. Shree Dairy Farm"></div>
+    <div class="fg"><label>Contact / Phone</label><input id="shop_contact" value="${state.shop.contact||""}" placeholder="e.g. 98765 43210"></div>
+    <button class="btn bb bw" onclick="saveShop()">💾 Save</button>`;
+
+  const qrContent=`
+    <div style="font-size:.75rem;color:var(--muted);margin-bottom:10px">UPI / PhonePe / GPay QR image upload karein</div>
+    ${state.shop.qrUrl?`<div style="text-align:center;margin-bottom:10px">
+      <img src="${state.shop.qrUrl}" style="width:130px;height:130px;border-radius:12px;border:2px solid var(--border)">
+      <div style="margin-top:6px"><button class="btn br bsm" onclick="removeQR()">🗑 Remove QR</button></div>
+    </div>`:""}
+    <div class="fg"><label>QR Image</label><input id="qr_file" type="file" accept="image/*"></div>
+    <button class="btn ba bw" onclick="saveShop()">📱 Upload & Save</button>`;
+
+  const milkContent=`
+    <div style="font-size:.72rem;color:var(--muted);margin-bottom:10px;line-height:1.5">Sell rate = jo customer se lo. Buy rate = jo aap kharidte ho (wholesale). Profit analysis Reports tab mein dikhega.</div>
+    <div style="margin-bottom:12px">${milkRows}</div>
+    <div style="border-top:1.5px solid var(--border);padding-top:12px;font-weight:700;font-size:.78rem;color:var(--ink);margin-bottom:8px">New Milk Type Add Karein</div>
+    <div class="r2">
+      <div class="fg" style="flex:2"><label>Milk Name</label><input id="milk_inp" placeholder="e.g. Goat, Jersey…"></div>
+      <div class="fg" style="flex:1"><label>Sell ₹/L</label><input id="milk_rate" type="number" min="1" value="60"></div>
+    </div>
+    <button class="btn ba bw" onclick="addMilk()">+ Add Milk Type</button>`;
+
+  const helpersContent=`
+    <div style="font-weight:700;font-size:.78rem;color:var(--ink);margin-bottom:4px">🔑 Your Shop ID</div>
+    <div style="font-size:.72rem;color:var(--muted);margin-bottom:6px">Delivery helper ko ye ID dein</div>
+    <div style="background:var(--cream);border:1.5px solid var(--border);border-radius:10px;padding:10px;font-family:monospace;font-size:.7rem;word-break:break-all;margin-bottom:8px">${currentUid}</div>
+    <button class="btn bb bw" style="margin-bottom:14px" onclick="copyShopId()">📋 Copy Shop ID</button>
+    <div style="font-weight:700;font-size:.78rem;color:var(--ink);margin-bottom:4px">🚚 Delivery Helpers (${(state.deliveryUids||[]).length})</div>
+    <div style="font-size:.72rem;color:var(--muted);margin-bottom:8px">Helper ka ID yahan paste karein</div>
+    <div class="fg"><label>Helper ID</label><input id="helper_id" placeholder="Helper ka ID paste karein"></div>
+    <button class="btn ba bw" style="margin-bottom:8px" onclick="addHelper()">+ Add Helper</button>
+    ${(state.deliveryUids||[]).length?state.deliveryUids.map(u=>`
+      <div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--border)">
+        <span style="flex:1;font-family:monospace;font-size:.66rem;word-break:break-all">${u}</span>
+        <button class="btn br bsm" onclick="removeHelper('${u}')">Remove</button>
+      </div>`).join(""):`<div style="font-size:.74rem;color:var(--muted);margin-bottom:10px">Koi helper add nahi hua</div>`}
+    <div style="border-top:1.5px solid var(--border);padding-top:12px;margin-top:6px">
+      <div style="font-weight:700;font-size:.78rem;color:var(--ink);margin-bottom:4px">🔗 Helper Account Setup</div>
+      <div style="font-size:.72rem;color:var(--muted);margin-bottom:8px">Agar YE account delivery helper ke liye hai, Owner ka Shop ID yahan paste karein</div>
+      <div class="fg"><label>Owner's Shop ID</label><input id="link_owner_id" placeholder="Owner ka Shop ID paste karein"></div>
+      <button class="btn bpu bw" onclick="linkAsHelper()">🔗 Link as Helper</button>
+    </div>`;
+
+  const accountContent=`
+    <div style="font-size:.78rem;color:var(--muted);margin-bottom:10px">Logged in as User ID: <b style="color:var(--ink)">${currentEmail}</b></div>
+    <button class="btn br bw" style="margin-bottom:14px" onclick="logout()">🚪 Logout</button>
+    <div style="border-top:1.5px solid var(--border);padding-top:12px">
+      <div style="font-weight:700;font-size:.82rem;color:var(--ink);margin-bottom:4px">🗑 Reset Entry Data</div>
+      <div style="font-size:.72rem;color:var(--muted);margin-bottom:10px;line-height:1.5">Customers aur settings safe rahenge - sirf entry data reset hoga</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <button class="btn br bsm" onclick="resetData(7)">Last 7 Days</button>
+        <button class="btn br bsm" onclick="resetData(15)">Last 15 Days</button>
+        <button class="btn br bsm" onclick="resetData(30)">Last 30 Days</button>
+        <button class="btn bsm" style="background:var(--red);color:#fff;border:none;border-radius:8px;font-family:'Outfit',sans-serif;font-weight:700;cursor:pointer" onclick="resetData('all')">⚠️ All Data</button>
+      </div>
+    </div>`;
+
+  return`
+    ${sCard("shop","🏪","Shop Info","",shopContent)}
+    ${sCard("qr","📱","Payment QR Code","",qrContent)}
+    ${sCard("milk","🥛","Milk Types & Rates",state.milkTypes.length,milkContent)}
+    ${sCard("helpers","🔑","Account & Helpers","",helpersContent)}
+    ${sCard("account","👤","Account","",accountContent)}`;
+}
+function toggleSettingsCard(id){
+  if(!state.settingsOpen)state.settingsOpen={};
+  state.settingsOpen[id]=!state.settingsOpen[id];
+  render();
+}
+
+// ── INIT ─────────────────────────────────────────────────────────────────
+bootApp();
+</script>
+</body>
+</html>
